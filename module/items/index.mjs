@@ -9,6 +9,8 @@ import "./attacks/on-hit-status-drive-by.mjs";
 import "./shared/finster-item-ids.mjs";
 import "./attacks/psycho-weapon-riders.mjs";
 import "./magic/mystic-non-mystical.mjs";
+// Magic Baubles: their forms, making one from a spell, and a full rest restoring Spellcasting (MLP CRB p.140-142).
+import "./magic/magic-baubles.mjs";
 import "../mechanics/combat/poisoned-hate-plague.mjs";
 import "./rolls/personal-vehicle-edge.mjs";
 import "../mechanics/combat/implied-conditions.mjs";
@@ -64,6 +66,7 @@ import "../mechanics/resources/temporary-resources.mjs";
 import "../mechanics/combat/mlp-stress.mjs";
 import "./magic/circle-of-magical-friends.mjs";
 import "../mechanics/combat/grappled-snag.mjs";
+import "../mechanics/vehicles/megazord-rolls.mjs";
 import "./shared/terrain-perk-ids-and-readers.mjs";
 import "./shared/situation-checks.mjs";
 import "./rolls/situational-initiative-setup.mjs";

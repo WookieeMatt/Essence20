@@ -1,6 +1,7 @@
 import { creatureTagsOf } from "../mechanics/characters/creature-tags.mjs";
 import { isExpired } from "./expiry.mjs";
 import { sourceOf } from "../items/shared/item-lookups.mjs";
+import { actorLineOf, lineMatches } from "../mechanics/resources/game-lines.mjs";
 import { isUnarmedAttack } from "../items/shared/unarmed-attacks.mjs";
 import { choiceValue, chosenOf, hasChosen } from "./choice-read.mjs";
 
@@ -631,8 +632,34 @@ function actorTag(actor, ruleItem, rest) {
   case 'morphed': return !!actor.system?.isMorphed;
   case 'transformed': return !!actor.system?.isTransformed;
   case 'canTransform': return !!actor.system?.canTransform;
+  // movement:<aerial|ground|swim...> - the actor has that kind of Movement in either Mode: now, or in one of its Alt Modes
+  // (a Transformer's Alt Mode movement is only written onto the actor while it's converted).
+  case 'movement': {
+    const now = actor.system?.movement?.[arg];
+    if ((Number(now?.total) || 0) > 0 || (Number(now?.base) || 0) > 0) {
+      return true;
+    }
+
+    const altKey = arg == 'swim' ? 'aquatic' : arg;
+    return (actor.items?.contents ?? (actor.items ? [...actor.items] : []))
+      .some(item => item.type == 'altMode' && (Number(item.system?.altModeMovement?.[altKey]) || 0) > 0);
+  }
+
   case 'status': return statusOf(actor, arg);
   case 'type': return actor.type == arg;
+  // line:<gij|pr|tf|mlp|wtnv> (or giJoe, powerRangers...) - the actor's game line (mechanics/resources/game-lines.mjs#actorLineOf).
+  case 'line': {
+    let world = '';
+    try {
+      world = globalThis.game?.settings?.get?.('essence20', 'gameLine') ?? '';
+    } catch {
+      world = '';
+    }
+
+    // A homebrew line counts as the book line it's built on too (game-lines.mjs#lineMatches).
+    return lineMatches(actorLineOf(actor, world), arg);
+  }
+
   case 'hasItem': return hasItem(actor, arg);
   // specializedIn:<skill> - the actor has a Specialization in that Skill (system.skills.<skill>.specializations,
   // where migration.mjs puts them; a not-yet-migrated Specialization item counts too).

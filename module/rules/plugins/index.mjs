@@ -18,6 +18,7 @@ import "./effects/team-rules-ready-reset.mjs";
 import "./tags/team-holds-and-token-within.mjs";
 import "./zords/form-perks.mjs";
 import "./zords/alt-mode-crew-rules.mjs";
+import "./tags/mount-tags.mjs";
 import "./tags/target-not-beyond.mjs";
 import "./rolls/roll-as-step.mjs";
 import "./zords/transform-into-step.mjs";
@@ -293,6 +294,7 @@ import "./picks/create-companion.mjs";
 // ---- Round 15 (systems) - docs/rules-batches/slSystems15.md ----
 // powerUsed Trigger event + FreeUse (the Powers' own effects).
 import "./resources/power-used.mjs";
+import "./resources/bauble-used.mjs";
 // rollCheck step (a Skill Test whose card carries Apply Damage buttons).
 import "./combat/roll-card-damage.mjs";
 // morph step (the sheet's Morph flow).
@@ -376,6 +378,7 @@ import "./effects/linked-host.mjs";
 // Item-carried mark effects (rollSnag / rollShiftDown / inoperable), item selector var:<key>, tag itemVar:<key>:<tag>
 // (Technical Glitch, Some Assembly Required, Complete System Failure).
 import "./gear/item-disruption.mjs";
+import "./gear/power-gear-tags.mjs";
 // Rule type ShapeOption, step changeShape, tag shape:skill:<key> (Shape-Shift, Face-Shift, Master Morph, Size-Shift).
 import "./effects/shape-change.mjs";
 // Rule type AttackChoice: a pick before the attack's template is placed (Bring It All Down).
@@ -606,6 +609,7 @@ import "./resources/expiring-story-points.mjs";
 import "./zords/summon-arrival.mjs";
 // Step buildSorcerousPower - the Sorcery builder dialog as a Use step (Sorcery).
 import "./picks/sorcery-builder-step.mjs";
+import "./picks/sorcerous-focus-steps.mjs";
 // ---- Round 18 (convB) - end ----
 // ---- Perk choice P1 (docs/PERK_CHOICE_MIGRATION_PLAN.md) - start ----
 // Pick sources config / sense / environment / movement / element (pick steps and ChoiceSet), notHeld / held.

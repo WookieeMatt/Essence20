@@ -1,9 +1,10 @@
-import { getGameLine } from "../settings.js";
+import { getGameLineId } from "../settings.js";
+import { lineRule } from "../mechanics/resources/custom-game-lines.mjs";
 import { runDerived } from "../mechanics/item-hooks.mjs";
 import { COMMANDER_SKILLS_FLAG } from "../items/zords/commander-combiner-feature.mjs";
 import { ZORD2 } from "../items/zords/combiner-roster-helpers.mjs";
 import { addParticipantBonus, finishParticipantHealth, resetParticipantBonuses } from "../mechanics/vehicles/megaform-bonus-health.mjs";
-import { getMegaformParticipants, subtypeChangeBlockers } from "../mechanics/vehicles/megaform-participants.mjs";
+import { getMegaformParticipants, isGuestComponent, subtypeChangeBlockers } from "../mechanics/vehicles/megaform-participants.mjs";
 import { SIZE_CLASSES, sizeClassIndex } from "../mechanics/combat/size-classes.mjs";
 import { linkedBonuses } from "../mechanics/companions/companions.mjs";
 import { BOND } from "../mechanics/companions/bonded-partners.mjs";
@@ -24,6 +25,7 @@ import { E20 } from "../util/config.mjs";
 import { RollDialog } from "../mechanics/rolls/roll-dialog.mjs";
 import { getNumActions } from "../mechanics/actions/action-counts.mjs";
 import { resizeTokens } from "../mechanics/world/token-sync.mjs";
+import { sizeWithRules } from "../rules/plugins/effects/size.mjs";
 import { sceneResistancesOf } from "../mechanics/world/scene-resistances.mjs";
 import { syncMorphState } from "../mechanics/characters/morph-state.mjs";
 import { getBlindsightRange } from "../items/senses/blindsight.mjs";
@@ -88,6 +90,28 @@ import { createId } from "../util/utils.mjs";
 import { ruleMovementStages, ruleSurpriseModes } from "../rules/adapter.mjs";
 import { earlyDerivedStats } from "../rules/plugins/effects/derived-stages.mjs";
 import { dropRemovedRosterEntries, rosterRemoval } from "../util/roster.mjs";
+import { whilePreparing } from "../util/token-actor.mjs";
+
+/**
+ * A Combiner's members spend its Skill ranks from nothing (EoC p.42), so the Zord schema's printed defaults (Driving d2,
+ * Might d6, Targeting d6) shouldn't start a new or retyped Combiner over its budget. Clears each skill still at its
+ * schema default; one the creator or this same update sets is left alone. Exported for tests.
+ * @param {Actor} actor A megaform.
+ * @param {Object} [given] The skills the create data or update already sets.
+ * @returns {Object} Flat update data.
+ */
+export function zordDefaultSkillsCleared(actor, given = {}) {
+  const update = {};
+  for (const [skill, field] of Object.entries(actor.system.schema?.fields?.skills?.fields ?? {})) {
+    const initial = field.fields?.shift?.initial;
+    if (initial && initial != 'd20' && actor._source.system.skills?.[skill]?.shift == initial
+      && foundry.utils.getProperty(given ?? {}, `${skill}.shift`) === undefined) {
+      update[`system.skills.${skill}.shift`] = 'd20';
+    }
+  }
+
+  return update;
+}
 
 /**
  * Extend the base Actor document by defining a custom roll data structure which is ideal for the Simple system.
@@ -257,7 +281,11 @@ export class Essence20Actor extends Actor {
     // A new Megaform with no type takes the world's game line: a Power Rangers world makes Megazords, any other (All
     // included) Transformers Combiners. The sheet's type select changes it.
     if (this.type == 'megaform' && data?.system?.subtype === undefined) {
-      this.updateSource({ 'system.subtype': [defaultMegaformSubtype(getGameLine())] });
+      this.updateSource({ 'system.subtype': [defaultMegaformSubtype(getGameLineId())] });
+    }
+
+    if (this.type == 'megaform' && this._source.system.subtype?.includes?.('megaformCombiner')) {
+      this.updateSource(zordDefaultSkillsCleared(this, data?.system?.skills));
     }
 
     // A new Zord's, Vehicle's or Megaform's token is its Size (a baseline Zord is Huge - 3x3), not Foundry's 1x1. A
@@ -362,6 +390,11 @@ export class Essence20Actor extends Actor {
     // A Megaform changing between Megazord and Combiner keeps only a roster that still counts: anyone who wouldn't (a
     // mixed Megazord's Zords, a Combiner's non-transforming characters) has to leave first. A change that stands drops the
     // old kind's timers (mechanics/vehicles/megaform-participants.mjs).
+    // A Combiner's "Skills copied from members" house rule is the GM's call - a player's sheet can't switch it.
+    if (this.type == 'megaform' && !user?.isGM && foundry.utils.hasProperty(changed, 'system.combinerSkillsFromMembers')) {
+      foundry.utils.deleteProperty(changed, 'system.combinerSkillsFromMembers');
+    }
+
     const newSubtype = foundry.utils.getProperty(changed, 'system.subtype');
     if (this.type == 'megaform' && newSubtype !== undefined) {
       const toCombiner = [newSubtype].flat().includes('megaformCombiner');
@@ -384,6 +417,10 @@ export class Essence20Actor extends Actor {
               foundry.utils.setProperty(changed, `flags.essence20.${flag}`, new foundry.data.operators.ForcedDeletion());
             }
           }
+
+          if (toCombiner) {
+            foundry.utils.mergeObject(changed, foundry.utils.expandObject(zordDefaultSkillsCleared(this, changed.system?.skills)));
+          }
         }
       }
     }
@@ -400,7 +437,9 @@ export class Essence20Actor extends Actor {
 
     const currentSize = this.system?.size;
     if (currentSize) {
-      const newSize = foundry.utils.getProperty(changed, "system.size");
+      // The stored size is the one before Size rules (Titanspark): tokens and reach follow the size they make of it.
+      const storedSize = foundry.utils.getProperty(changed, "system.size");
+      const newSize = storedSize && sizeWithRules(this, storedSize);
 
       if (newSize && (newSize !== currentSize)) {
         const width = CONFIG.E20.tokenSizes[newSize].width;
@@ -450,7 +489,9 @@ export class Essence20Actor extends Actor {
     // the following, in order: data reset (to clear active effects),
     // prepareBaseData(), prepareEmbeddedDocuments() (including active effects),
     // prepareDerivedData().
-    super.prepareData();
+    // Marked while it prepares: an unlinked token's actor isn't stored on its token until this returns, so reading
+    // it back from in here would build it again (util/token-actor.mjs).
+    whilePreparing(this.token, () => super.prepareData());
   }
 
   /** @override */
@@ -522,8 +563,12 @@ export class Essence20Actor extends Actor {
     this._prepareHealth();
     this._prepareMovement();
 
-    if (this.type == 'playerCharacter') {
+    // The Sorcery budget (Finster's p.274): any actor with the Perk - a sorcerer NPC/Threat builds its Powers the same way.
+    if (this.type == 'playerCharacter' || this.type == 'npc') {
       this._prepareSorcerousPower();
+    }
+
+    if (this.type == 'playerCharacter') {
       this._prepareResource();
       // Item rules' DerivedStat at stage early (Metier's poison step), before the training is worked out.
       earlyDerivedStats(this);
@@ -895,6 +940,11 @@ export class Essence20Actor extends Actor {
         continue;
       }
 
+      // Unarmed Combat: a natural weapon, in no Hardpoint and no hands (documents/item.mjs#_prepareHardpointDerived).
+      if (item.system.noHardpoint) {
+        continue;
+      }
+
       // A Megaform's own attacks built from its parts (items/zords/megaform-attacks.mjs - the Combiner's strike and ranged
       // attack, Titan Hardpoint's weapon in its own Titan Hardpoint) and its participants' mirrored weapons take none of
       // its Hardpoints.
@@ -1212,6 +1262,7 @@ export class Essence20Actor extends Actor {
       }
     }
 
+    const activeAltMode = system.isTransformed ? this.items.get(system.altModeId) : null;
     for (const defenseType of Object.keys(CONFIG.E20.defenses)) {
       const defense = system.defenses[defenseType];
       const base = defense.base;
@@ -1284,6 +1335,13 @@ export class Essence20Actor extends Actor {
       defense.string += ` + ${perkDefenseBonus} (${perkName})`;
 
       // (Imperial Machine Mantle is a Defense rule on the upgrade, over armorShare - rules/conv15-items1.test.js.)
+
+      // The Alt Mode it's in: its own Toughness / Evasion change (alt-mode.mjs modeDefenses - a vehicle's Strike Mode).
+      const modeDefense = Number(activeAltMode?.system?.modeDefenses?.[defenseType]) || 0;
+      if (modeDefense) {
+        defense.total += modeDefense;
+        defense.string += ` + ${modeDefense} (${activeAltMode.name})`;
+      }
 
       // Companion Perks: Reinforced Bond, Mini-Con Master. (Hard Target's, Armored Connection's and In The Right Hands'
       // Body Armor Segment are Defense rules.)
@@ -1525,6 +1583,10 @@ export class Essence20Actor extends Actor {
    */
   _prepareSorcerousPower() {
     const system = this.system;
+    if (!system.powers?.sorcerous) {
+      return;
+    }
+
     const levelMultiplier = system.level - system.powers.sorcerous.levelTaken;
     if (system.powers.sorcerous.levelTaken) {
       system.powers.sorcerous.max = (levelMultiplier * 2) + 4;
@@ -1533,7 +1595,8 @@ export class Essence20Actor extends Actor {
     }
 
     system.powers.sorcerous.committed = this.items.documentsByType.power
-      .filter(power => power.system.type == 'sorcerous')
+      // A Power a magical focus grants was paid for by the focus (items/magic/sorcerous-focus.mjs, p.274).
+      .filter(power => power.system.type == 'sorcerous' && !power.flags?.essence20?.sorcerousFocus?.grantedBy)
       .reduce((total, power) => total + (parseInt(power.system.powerCost) || 0), 0);
   }
 
@@ -1638,8 +1701,11 @@ export class Essence20Actor extends Actor {
     // stale (often zeroed) values until something unrelated later happens to re-trigger this
     // Megaform's own prepareDerivedData(). Forcing each participant's own prepareData() first
     // guarantees this always aggregates current values, regardless of load order.
+    // reset(), not prepareData(): prepareData() alone doesn't clear the last pass's derived data, so every Megaform prep
+    // applied each Zord's Active Effects again on top (Heavy Chassis +1 Health bonus becoming +2, +3...) - and the Zord's
+    // sheet then saved the inflated bonus, making it permanent.
     for (const zord of participants) {
-      zord.prepareData();
+      zord.reset();
     }
 
     system.participantHealth = participants.map(zord => ({
@@ -1714,7 +1780,7 @@ export class Essence20Actor extends Actor {
     // never smaller.
     // A Megaform with a Cybertronian in it is one Size Class larger than its largest component, Titanic at most (Field
     // Guide p.134).
-    if (participants.some(part => part.type != 'zord')) {
+    if (participants.some(part => isGuestComponent(this, part))) {
       const largest = Math.max(0, ...participants.map(part => sizeClassIndex(part.system.size)));
       system.size = SIZE_CLASSES[Math.min(SIZE_CLASSES.length - 1, largest + 1)];
     } else if (sizeClassIndex(system.size) < sizeClassIndex('towering')) {
@@ -1939,8 +2005,9 @@ export class Essence20Actor extends Actor {
     // See _prepareMegaformZordData's identical call for why this is needed - without it, a
     // Megaform that initializes before a linked component actor would aggregate that
     // component's still-unprepared (often zeroed) Health/Movement/Defenses/Essences.
+    // reset(), not prepareData() - see _prepareMegaformZordData: effects would stack on the component each pass.
     for (const component of participants) {
-      component.prepareData();
+      component.reset();
     }
 
     system.participantHealth = participants.map(component => ({
@@ -2008,6 +2075,37 @@ export class Essence20Actor extends Actor {
       }
 
       system.essences[essence].value = Math.min(MAX_ESSENCE, winner.system.essences[essence].value);
+
+      // The member who contributes an Essence "sets" its Skill Ranks (EoC p.42): they spend the form's own ranks for it in
+      // the Skill Picker, budgeted by the form's Essence (skill-picker-math.mjs#skillBudgetOf). Conditioning does nothing
+      // on a form with no Health of its own (each member keeps theirs), so it isn't left at the Zord default of 3 to eat
+      // the Strength budget. Better as One still carries its holders' Specializations over, free.
+      if (!system.combinerSkillsFromMembers) {
+        if (essence == 'strength') {
+          system.conditioning = 0;
+          system.showConditioning = false;
+        }
+
+        for (const skill of CONFIG.E20.skillsByEssence[essence] ?? []) {
+          for (const component of participants) {
+            const specializations = sharesSpecializations(component) && component.system.skills[skill]?.specializations;
+            if (specializations && system.skills[skill]) {
+              const granted = Object.fromEntries(Object.entries(foundry.utils.deepClone(specializations))
+                .map(([key, specialization]) => [key, { ...specialization, granted: true }]));
+              system.skills[skill].specializations = { ...system.skills[skill].specializations, ...granted };
+            }
+          }
+        }
+
+        continue;
+      }
+
+      // A GM may instead copy each contributing member's own Skills (system.combinerSkillsFromMembers, a house rule).
+      // Conditioning is a Strength Skill like the rest, so it is the Strength member's too.
+      if (essence == 'strength') {
+        system.conditioning = Number(winner.system.conditioning) || 0;
+        system.showConditioning = system.conditioning > 0;
+      }
 
       for (const skill of CONFIG.E20.skillsByEssence[essence] ?? []) {
         if (winner.system.skills[skill] && system.skills[skill]) {
@@ -2386,11 +2484,11 @@ export class Essence20Actor extends Actor {
 }
 
 /**
- * The Megaform type a new one starts as, by the world's game line (settings.js#getGameLine): Power Rangers - a Megazord;
+ * The Megaform type a new one starts as, by the world's game line (settings.js#getGameLineId): Power Rangers - a Megazord;
  * anything else, All included - a Transformers Combiner.
  * @param {String} gameLine
  * @returns {String}
  */
 export function defaultMegaformSubtype(gameLine) {
-  return gameLine == 'powerRangers' ? 'megaformZord' : 'megaformCombiner';
+  return lineRule(gameLine, 'megaformSubtype');
 }

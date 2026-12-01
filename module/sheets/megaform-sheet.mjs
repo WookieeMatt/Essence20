@@ -2,14 +2,34 @@ import { Essence20BaseActorSheet } from "./base-actor-sheet.mjs";
 import { getActionsTabContext } from "../mechanics/actions/action-economy.mjs";
 import { joinedTokenOf, megaformTokens, memberTokens } from "../mechanics/vehicles/megaform-join.mjs";
 import { getCombineReadyRound, isCombineReady } from "../mechanics/vehicles/combiner-timer.mjs";
+import { formingSummary } from "../mechanics/vehicles/megaform-participants.mjs";
+import MegaformFormingConfig from "../apps/megaform-forming-config.mjs";
 
 export class Essence20MegaformActorSheet extends Essence20BaseActorSheet {
   static DEFAULT_OPTIONS = {
     actions: {
       megaformJoin: Essence20MegaformActorSheet.#onJoin,
       megaformSeparate: Essence20MegaformActorSheet.#onSeparate,
+      megaformForming: Essence20MegaformActorSheet.#onForming,
     },
   };
+
+  /** The GM's Forming Rules window (apps/megaform-forming-config.mjs). */
+  static #onForming() {
+    MegaformFormingConfig.open(this.actor);
+  }
+
+  /** The ⋮ menu's Forming Rules entry, for GMs. */
+  _getHeaderControls() {
+    const controls = super._getHeaderControls();
+    controls.push({
+      icon: 'fa-solid fa-puzzle-piece',
+      label: 'E20.MegaformFormingOpen',
+      action: 'megaformForming',
+      visible: () => game.user.isGM,
+    });
+    return controls;
+  }
 
   /**
    * Join: the members' tokens on this scene become the Megaform's token (mechanics/vehicles/megaform-join.mjs). The
@@ -86,6 +106,8 @@ export class Essence20MegaformActorSheet extends Essence20BaseActorSheet {
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     context.actionsTab = getActionsTabContext(this.actor);
+    // The Combiner "Skills set by hand" house rule is the GM's to switch.
+    context.isGM = game.user.isGM;
     // Each participant's Health, highest first, as the books print a Megazord's ("HEALTH (9/9/7/7/7)") - by max, so a
     // participant keeps its place as it takes damage. Stun follows the same order, so the two lines read down together.
     const system = this.actor.system;
@@ -97,6 +119,14 @@ export class Essence20MegaformActorSheet extends Essence20BaseActorSheet {
     const scene = globalThis.canvas?.scene;
     context.megaformJoined = !!(scene && joinedTokenOf(this.actor, scene));
     context.megaformMembersHere = scene ? memberTokens(this.actor, scene).length : 0;
+    // Forming rules (Combiners tab, GM only): what they are now - the Forming Rules window changes them.
+    if (game.user.isGM) {
+      const summary = formingSummary(this.actor, {
+        subtypes: CONFIG.E20.megaformSubtypes, types: CONFIG.E20.megaformJoinTypes, localize: key => game.i18n.localize(key),
+      });
+      context.megaformJoin = { summary, joins: summary.joins.join(', '), needed: summary.needed.join(', ') };
+    }
+
     return context;
   }
 }

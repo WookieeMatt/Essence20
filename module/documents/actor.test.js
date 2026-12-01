@@ -1,4 +1,4 @@
-import { Essence20Actor } from "./actor.mjs";
+import { Essence20Actor, zordDefaultSkillsCleared } from "./actor.mjs";
 import { jest } from '@jest/globals';
 import { applyModularIntegration } from "../items/defenses/modular-armor.mjs";
 import { setWorldLookups } from "../rules/predicate.mjs";
@@ -883,6 +883,34 @@ describe("_prepareSorcerousPower", () => {
     expect(actor.system.powers.sorcerous.committed).toBe(2);
   });
 
+  test("committed counts a magical focus but not the Power it grants (the focus paid for it)", () => {
+    const focus = { system: { type: 'sorcerous', powerCost: 2 }, flags: { essence20: { sorcerousFocus: { isFocus: true } } } };
+    const granted = { system: { type: 'sorcerous', powerCost: 3 }, flags: { essence20: { sorcerousFocus: { requires: 'f', grantedBy: 'f' } } } };
+    const needing = { system: { type: 'sorcerous', powerCost: 1 }, flags: { essence20: { sorcerousFocus: { requires: 'f' } } } };
+    const actor = makeActor('playerCharacter', {
+      level: 10,
+      powers: { sorcerous: { levelTaken: 4 } },
+    }, {
+      power: [focus, granted, needing],
+    });
+    actor._prepareSorcerousPower();
+    expect(actor.system.powers.sorcerous.committed).toBe(3);
+  });
+
+  // 2026-11-22: a sorcerer NPC/Threat has the same budget - prepareDerivedData used to skip NPCs,
+  // leaving committed at 0 whatever they owned.
+  test("an npc with the Sorcery Perk gets its budget and committed too", () => {
+    const actor = makeActor('npc', {
+      level: 3,
+      powers: { sorcerous: { levelTaken: 1 } },
+    }, {
+      power: [sorcerousPower(3)],
+    });
+    actor._prepareSorcerousPower();
+    expect(actor.system.powers.sorcerous.max).toBe(8);
+    expect(actor.system.powers.sorcerous.committed).toBe(3);
+  });
+
   test("committed is 0 with no owned Powers", () => {
     const actor = makeActor('playerCharacter', {
       level: 10,
@@ -1151,10 +1179,14 @@ describe("_prepareMegaformZordData", () => {
         health: { value: health, max: healthMax },
         stun: { value: stun },
       },
-      // Stands in for the real Actor#prepareData() call the Megaform forces on each participant
+      // Stands in for the real Actor#reset() call the Megaform forces on each participant
       // before reading it (see actor.mjs's own comment) - a no-op here since this fixture's
       // system data is already in its final, "already prepared" shape.
-      prepareData() {},
+      reset() {},
+      // prepareData() alone re-applies the participant's Active Effects on top of the last pass - never called.
+      prepareData() {
+        throw new Error('prepareData() stacks Active Effects - the Megaform must reset() its participants');
+      },
     };
   }
 
@@ -1182,6 +1214,17 @@ describe("_prepareMegaformZordData", () => {
 
   beforeEach(() => {
     global.fromUuidSync.mockReset();
+  });
+
+  // Regression (raikkonen2381, 2026-10-20): each Megaform prep called prepareData() on its Zords, which stacked their
+  // Active Effects again every pass (Heavy Chassis's +1 Health bonus growing to +5), and the Zord's sheet then saved it.
+  test("participants are rebuilt with reset(), so their Active Effects apply once", () => {
+    const a = makeZordParticipant({ name: 'A', health: 6, healthMax: 6 });
+    a.reset = jest.fn();
+    const actor = makeMegazordActor([a]);
+    actor._prepareMegaformZordData();
+    actor._prepareMegaformZordData();
+    expect(a.reset).toHaveBeenCalledTimes(2);
   });
 
   // Regression: _prepareHealth used to add the Megaform's own Conditioning on top of
@@ -1401,7 +1444,7 @@ describe("_prepareMegaformCombinerData", () => {
         stun: { value: stun },
       },
       // See makeZordParticipant's identical stub above for why this is needed.
-      prepareData() {},
+      reset() {},
     };
   }
 
@@ -1444,6 +1487,41 @@ describe("_prepareMegaformCombinerData", () => {
     const huge = makeCombinerActor([makeComponent({ name: 'A', health: 5, size: 'huge' }), makeComponent({ name: 'B', health: 5, size: 'extended' })]);
     huge._prepareMegaformCombinerData();
     expect(huge.system.size).toBe('gigantic');
+  });
+
+  test("Skills Copied from Members (GM house rule): Conditioning is the Strength member's, not the Zord default of 3", () => {
+    const strong = makeComponent({ name: 'Strong', health: 5 });
+    strong.system.essences.strength.value = 6;
+    strong.system.conditioning = 2;
+    const weak = makeComponent({ name: 'Weak', health: 5 });
+    weak.system.conditioning = 4;
+    const actor = makeCombinerActor([weak, strong]);
+    actor.system.combinerSkillsFromMembers = true;
+    actor.system.conditioning = 3;
+    actor._prepareMegaformCombinerData();
+    expect(actor.system.conditioning).toBe(2);
+    expect(actor.system.showConditioning).toBe(true);
+    expect(actor.system.skills.athletics.shift).toBe('d8');
+  });
+
+  test("a new or retyped Combiner drops the Zord schema's default Skills, keeping any it was given", () => {
+    const shift = initial => ({ fields: { shift: { initial } } });
+    const actor = {
+      system: { schema: { fields: { skills: { fields: { driving: shift('d2'), might: shift('d6'), athletics: shift('d20'), targeting: shift('d6') } } } } },
+      _source: { system: { skills: { driving: { shift: 'd2' }, might: { shift: 'd8' }, athletics: { shift: 'd20' }, targeting: { shift: 'd6' } } } },
+    };
+    expect(zordDefaultSkillsCleared(actor, { targeting: { shift: 'd6' } })).toEqual({ 'system.skills.driving.shift': 'd20' });
+  });
+
+  test("by default the form keeps its own spent Skills, and Conditioning is 0 (EoC p.42)", () => {
+    const actor = makeCombinerActor([makeComponent({ name: 'A', health: 5 }), makeComponent({ name: 'B', health: 5 })]);
+    actor.system.conditioning = 3;
+    actor.system.skills.athletics.shift = 'd2';
+    actor._prepareMegaformCombinerData();
+    expect(actor.system.conditioning).toBe(0);
+    expect(actor.system.showConditioning).toBe(false);
+    expect(actor.system.skills.athletics.shift).toBe('d2');
+    expect(actor.system.essences.strength.value).toBe(3);
   });
 
   test("Willpower and Cleverness are 10 + the form's own Smarts / Social, not a Megazord's pilot stand-in (EoC p.42)", () => {
@@ -1568,12 +1646,30 @@ describe("_prepareMegaformCombinerData", () => {
       });
       holder.system.essences.strength.value = 2;
       const actor = makeCombinerActor([winner, holder]);
+      actor.system.combinerSkillsFromMembers = true;
 
       actor._prepareMegaformCombinerData();
 
       expect(actor.system.skills.athletics.specializations).toEqual({
         sprint: { name: 'Sprint' },
         climbing: { name: 'Climbing' },
+      });
+    });
+
+    test("spending the form's own ranks, a holder's Specializations still carry over, free", () => {
+      const holder = makeComponent({
+        name: 'Holder', health: 10, perkIds: [BETTER_AS_ONE_ID],
+        athleticsSpecializations: { climbing: { name: 'Climbing' } },
+      });
+      const other = makeComponent({ name: 'Other', health: 10, athleticsSpecializations: { sprint: { name: 'Sprint' } } });
+      const actor = makeCombinerActor([holder, other]);
+      actor.system.skills.athletics.specializations = { lifting: { name: 'Lifting' } };
+
+      actor._prepareMegaformCombinerData();
+
+      expect(actor.system.skills.athletics.specializations).toEqual({
+        lifting: { name: 'Lifting' },
+        climbing: { name: 'Climbing', granted: true },
       });
     });
 
@@ -1587,6 +1683,7 @@ describe("_prepareMegaformCombinerData", () => {
       });
       nonHolder.system.essences.strength.value = 2;
       const actor = makeCombinerActor([winner, nonHolder]);
+      actor.system.combinerSkillsFromMembers = true;
 
       actor._prepareMegaformCombinerData();
 
@@ -2253,6 +2350,20 @@ describe("_prepareLoadout", () => {
         // As the packs store them: the flag is on the weapon's effect, listed in system.items.
         weapon({ derivedHands: 0, items: { e1: { name: 'Ram Effect', isRam: true } } }),
         weapon({ derivedHands: 0, items: { e2: { name: 'Flyby Effect', isFlyby: true } }, hardpoint: { type: 'integrated' } }),
+        weapon({ derivedHands: 1 }),
+      ],
+    });
+    actor._prepareLoadout();
+    expect(actor.system.loadout.handsUsed).toBe(1);
+    expect(actor.system.hardpoints.external.used).toBe(1);
+    expect(actor.system.hardpoints.integrated.used).toBe(0);
+  });
+
+  test("Unarmed Combat (a natural weapon, TF CRB p.120) takes no Hardpoint of either kind and no hands", () => {
+    const actor = makeActor('playerCharacter', loadoutSystem(), {
+      weapon: [
+        weapon({ derivedHands: 0, noHardpoint: true }),
+        weapon({ derivedHands: 0, noHardpoint: true, hardpoint: { type: 'integrated' } }),
         weapon({ derivedHands: 1 }),
       ],
     });

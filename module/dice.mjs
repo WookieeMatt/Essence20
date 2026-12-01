@@ -1,4 +1,5 @@
 import { sizeClassIndex } from "./mechanics/combat/size-classes.mjs";
+import { callPreRollHook } from "./mechanics/rolls/pre-roll-hook.mjs";
 import { ruleNaturalTwentyMultiplier } from "./rules/plugins/rolls/natural-twenty.mjs";
 import { ruleShiftCap } from "./rules/plugins/rolls/shift-cap.mjs";
 import { ruleManeuverOption } from "./rules/plugins/combat/maneuver-option.mjs";
@@ -27,6 +28,7 @@ import { ruleClearsPenalties } from "./rules/plugins/dialog/switch-clear-penalti
 import { extDialogToggles, extSpecializes, runApplyDialog, runConsumer, runPreRoll } from "./mechanics/item-hooks.mjs";
 import { battlizerAttackUsedUp, markBattlizerAttack, racerRecklessShifts } from "./mechanics/companions/summons.mjs";
 import { energonDonor, payEnergonDonor } from "./rules/plugins/zords/megaform-contributions.mjs";
+import { groupRowOutcome, runMegazordGroupTest } from "./mechanics/vehicles/megazord-rolls.mjs";
 import { ruleFlatD20 } from "./rules/plugins/rolls/flat-d20.mjs";
 import { applySwitchActions, backfires } from "./rules/plugins/dialog/switch-action-cost.mjs";
 import { sourceKeys } from "./rules/plugins/rolls/once-per-roll.mjs";
@@ -155,6 +157,7 @@ import { HIGH_DENSITY_FOLLOW_UP_SHIFT_DOWN, isHighDensityWeapon } from "./items/
 import { hasGeneticAlterations, isRetrogenWeapon } from "./items/attacks/retrogen.mjs";
 import { creatureTagsOf, isRobotic } from "./mechanics/characters/creature-tags.mjs";
 import { hasChosen } from "./rules/choice-read.mjs";
+import { canConvert } from "./mechanics/vehicles/vehicle-alt-modes.mjs";
 
 // Every Commando Perk automated below that isn't specific to Sneak Attack itself (those constants
 // live in mechanics/combat/sneak-attack.mjs instead) - all under GI Joe CRB's own compendium pack.
@@ -688,6 +691,9 @@ export class Dice {
       dataset.extToggles = ruleToggles;
     }
 
+    // Modules and house rules may still change the roll (mechanics/rolls/pre-roll-hook.mjs).
+    callPreRollHook({ actor, item: null, skill: initSkill, isInitiative: true, dataset, skillDataset });
+
     const skillRollOptions = await this._rollDialog.getSkillRollOptions(dataset, skillDataset, actor);
 
     if (skillRollOptions.cancelled) {
@@ -768,7 +774,8 @@ export class Dice {
 
     // "Requirements: Bot Mode only" / "Alt Mode only" (Transformers weapons): not in that Mode, no attack.
     const modeRequirement = battlizerWeapon?.system?.modeRequirement;
-    if (modeRequirement && actor?.system?.canTransform && (modeRequirement == 'altMode') != !!actor.system.isTransformed) {
+    // A Vehicle or Zord with Alt Modes (mechanics/vehicles/vehicle-alt-modes.mjs) has Modes too.
+    if (modeRequirement && canConvert(actor) && (modeRequirement == 'altMode') != !!actor.system.isTransformed) {
       ui.notifications.warn(this._localize('E20.WeaponWrongMode', {
         name: battlizerWeapon.name, mode: this._localize(E20.weaponModeRequirements[modeRequirement]),
       }));
@@ -1595,7 +1602,8 @@ export class Dice {
     updatedShiftDataset.hardpointMovement = null;
     if (item?.type == 'weaponEffect') {
       const parentWeapon = actor.items?.get?.(item.flags?.essence20?.parentId);
-      if (parentWeapon?.system.hardpoint?.type == 'integrated') {
+      // (Unarmed Combat is in no Hardpoint - system.noHardpoint - so a punch after moving takes no ↓.)
+      if (parentWeapon?.system.hardpoint?.type == 'integrated' && !parentWeapon.system.noHardpoint) {
         updatedShiftDataset.hardpointMovement = { reinforced: firesAsReinforced(actor, parentWeapon) };
       }
     }
@@ -1606,6 +1614,9 @@ export class Dice {
     if (kitBoosts.ignoreSnagOnEdge && skillDataset.edge) {
       skillDataset.snag = false;
     }
+
+    // Modules and house rules may still change the roll (mechanics/rolls/pre-roll-hook.mjs).
+    callPreRollHook({ actor, item, skill: rolledSkill, isInitiative: false, dataset: updatedShiftDataset, skillDataset });
 
     const skillRollOptions = await this._rollDialog.getSkillRollOptions(updatedShiftDataset, skillDataset, actor);
 
@@ -1845,6 +1856,11 @@ export class Dice {
       break;
     default:
       label = this._getSkillRollLabel(dataset, skillRollOptions);
+    }
+
+    // A Megazord rolled with a pilot's Driving (mechanics/vehicles/megazord-rolls.mjs): the card says whose.
+    if (skillRollOptions.rollerNote) {
+      label = `${skillRollOptions.rollerNote}<br>${label}`;
     }
 
     // Item rules' DownshiftCap (Advantageous Fighter - rules/plugins/rolls/die-facts.mjs), on the settled Edge.
@@ -2595,7 +2611,8 @@ export class Dice {
     // data/attack-schema.mjs). The Power half is what the Sorcerous attack Powers use: Arcane
     // Blast, Fireball, Volcanic Eruption, Icy Breath and Aura of Decay each print an attack Skill,
     // a damage value and a damage type, and before this they had nowhere to put any of it.
-    const authoredSpellDamage = (item?.type == 'spell' || item?.type == 'power') && item.system.damageValue
+    // A Magic Bauble made from an attack spell carries the spell's attack too (items/magic/magic-baubles.mjs).
+    const authoredSpellDamage = (item?.type == 'spell' || item?.type == 'power' || item?.type == 'magicBauble') && item.system.damageValue
       ? { value: item.system.damageValue, type: item.system.damageType }
       : null;
     const beamSpellDamage = (spellSourceId == ENERGY_BEAM_ID || spellSourceId == LANCING_BEAM_ID
@@ -2764,6 +2781,22 @@ export class Dice {
     // none) has nothing to roll "independently" against, so it rolls exactly like any other
     // attack below.
     const isMultipleTargetsAttack = checkEntries?.length > 1 && isMultipleTargetsWeaponAttack;
+
+    // A Megazord's group Driving Test (Repulsive Developments p.20 - mechanics/vehicles/megazord-rolls.mjs): the Crew roll
+    // on their own card, and once they have, their outcome stands in for this roll's dice (_rollSkillHelper reads
+    // checkContext.groupOutcome). With nothing to compare against, the crew's card is the whole result.
+    if (skillRollOptions.megazordGroup) {
+      const group = await runMegazordGroupTest(actor, { entries: checkContext?.entries ?? null });
+      if (!group || !checkContext) {
+        return;
+      }
+
+      checkContext.groupOutcome = group;
+      formula = String(group.best);
+      label = `${group.note}<br>${label}`;
+      skillRollOptions.timesToRoll = 1;
+      fanningVolley.length = 0;
+    }
 
     // Repeat the roll as many times as specified in the skill roll options dialog
     // Every _rollSkillHelper outcome from this call: one per repeat, and one per target on a
@@ -3102,11 +3135,10 @@ export class Dice {
       }
 
       // Zero-G (ATS p.25): a Snag on ranged attacks that aren't normally Energy or Laser damage.
-      // This project's damageType schema has no 'energy' value of its own (only the separate
-      // 'energy' WEAPON TRAIT and the 'laser' damageType), so "normally Energy damage" reads as
-      // the weapon carrying the Energy trait.
+      // This project's damageType schema has no 'energy' value of its own: the book's Energy damage
+      // is stored as 'element', and the separate 'energy' WEAPON TRAIT marks it too.
       if (environment == 'zeroGravity'
-        && !environmentWeapon?.system.traits?.includes('energy') && item.system.damageType != 'laser') {
+        && !environmentWeapon?.system.traits?.includes('energy') && !['element', 'laser'].includes(item.system.damageType)) {
         snag = true;
         addSource('zeroGravity', this._localize('E20.SceneEnvironmentZeroGravity'), { snag: true });
       }
@@ -3582,10 +3614,14 @@ export class Dice {
         }
       }
 
+      // Positive: a smaller attacker's ↑ against a larger target. Negative: a larger attacker's ↓ against a smaller one.
       const sizeShift = this._getSizeShift(attackerSizeForSizeShift, target.system.size);
-      shiftUp += sizeShift;
-      if (sizeShift) {
+      if (sizeShift > 0) {
+        shiftUp += sizeShift;
         addSource('size', this._localize('E20.CombatModifierSize'), { shiftUp: sizeShift });
+      } else if (sizeShift < 0) {
+        shiftDown -= sizeShift;
+        addSource('size', this._localize('E20.CombatModifierSize'), { shiftDown: -sizeShift });
       }
 
       // Grappling's own Size downshift (GI Joe CRB, Chapter 9: Combat, p.200): a ↓1 for each Size class larger
@@ -3594,7 +3630,8 @@ export class Dice {
       if (item?.type == 'weaponEffect' && item.system.damageType == 'grapple'
         && !ruleImmunities(actor, target, attackRoll, 'grappleSizeDownshift').length) {
         const grappleSizeOrder = Object.keys(E20.actorSizes);
-        const grappleAttackerIndex = grappleSizeOrder.indexOf(actor.system.size);
+        // SizeMatrix (When Push Comes To Shove: "considered one Size Class larger") counts here too.
+        const grappleAttackerIndex = grappleSizeOrder.indexOf(attackerSizeForSizeShift);
         const grappleTargetIndex = grappleSizeOrder.indexOf(target.system.size);
         const grappleSizeDownshift = grappleAttackerIndex != -1 && grappleTargetIndex != -1
           ? Math.min(Math.max(grappleTargetIndex - grappleAttackerIndex, 0), 2)
@@ -3968,13 +4005,14 @@ export class Dice {
   }
 
   /**
-   * Computes the dice shift bonus from Table 10-2: Size Class Combat Adjustment Matrix.
-   * The table's values reduce to a simple rule: the shift equals half the distance
-   * (rounded down) between the two Size Classes on the actorSizes ladder, applied as a
-   * shift up regardless of which side is larger.
+   * Computes the dice shift from Table 10-2: Size Class Combat Adjustment Matrix (PR CRB p.169).
+   * The table's values reduce to a simple rule: the shift is half the distance (rounded down)
+   * between the two Size Classes on the actorSizes ladder. Its direction follows who is bigger:
+   * a smaller attacker gets an upshift against a larger target, a larger attacker a downshift
+   * against a smaller one ("it is easier for smaller targets to land attacks upon larger targets").
    * @param {String} attackerSize   The attacking actor's system.size.
    * @param {String} targetSize   The targeted actor's system.size.
-   * @returns {Number}   The dice shift bonus, 0 if either size is unrecognized.
+   * @returns {Number}   Positive for an upshift, negative for a downshift, 0 if either size is unrecognized.
    * @private
    */
   _getSizeShift(attackerSize, targetSize) {
@@ -3986,7 +4024,8 @@ export class Dice {
       return 0;
     }
 
-    return Math.floor(Math.abs(attackerIndex - targetIndex) / 2);
+    const shift = Math.floor(Math.abs(attackerIndex - targetIndex) / 2);
+    return targetIndex > attackerIndex ? shift : (-shift || 0);
   }
 
   /**
@@ -4582,6 +4621,14 @@ export class Dice {
 
     let [isCrit, isFumble] = _isCritIsFumble(roll.dice, canCritD2);
 
+    // A Megazord's group Driving Test decided this roll (mechanics/vehicles/megazord-rolls.mjs#groupRowOutcome): its formula
+    // is only the best total, so the crew's Critical Successes and the half-or-more count stand in for the dice.
+    const groupOutcome = checkContext.groupOutcome ?? null;
+    if (groupOutcome) {
+      isCrit = checkContext.entries.some(entry => groupRowOutcome(groupOutcome, entry).crit);
+      isFumble = false;
+    }
+
     // Conditions applied from here on came from this roller - mechanics/combat/target-riders.mjs#noteRoller.
     noteRoller(actor);
 
@@ -4706,7 +4753,7 @@ export class Dice {
       isAttack: !!checkContext.isAttack, isMelee: !!checkContext.isMelee, switches: ruleRider.switches ?? [], dataset: ruleRider.dataset,
     });
     const results = checkContext.entries.map(entry => {
-      let multiplier = computeMultiplier(roll.total, entry.difficulty);
+      let multiplier = groupOutcome ? groupRowOutcome(groupOutcome, entry).multiplier : computeMultiplier(roll.total, entry.difficulty);
       multiplier = multiplierRules.adjust(entry, multiplier, 'early', roll.total);
 
       // A marked roller's MarkedRowOutcome rules - see markedOutcomes above.

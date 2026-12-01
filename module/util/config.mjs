@@ -328,6 +328,9 @@ E20.armorTraits = {
   regal: "E20.ArmorTraitRegal",
   shield: "E20.ArmorTraitShield",
   silent: "E20.ArmorTraitSilent",
+  // Sorcerous (Finster's Monster-Matic Cookbook): worn armor with a magical focus built in (p.274), or marked by a
+  // Sorcerous Power's trait build (Table 4-1, p.273) - items/magic/sorcerous-focus.mjs.
+  sorcerous: "E20.ArmorTraitSorcerous",
   temperamental: "E20.ArmorTraitTemperamental",
   xenotech: "E20.ArmorTraitXenotech",
 };
@@ -1418,6 +1421,14 @@ E20.spellTiers = {
 };
 preLocalize("spellTiers");
 
+// Magic Bauble forms (MLP CRB p.141, Using Magic Baubles) - data/item/magic-bauble.mjs's system.form.
+E20.baubleForms = {
+  scroll: "E20.BaubleFormScroll",
+  potion: "E20.BaubleFormPotion",
+  talisman: "E20.BaubleFormTalisman",
+};
+preLocalize("baubleForms");
+
 // Options for Spell Circles
 E20.spellCircles = {
   aid: "E20.SpellCircleAid",
@@ -1468,6 +1479,15 @@ E20.megaformSubtypes = {
   megaformCombiner: "E20.MegaformSubtypeCombiner",
 };
 preLocalize("megaformSubtypes");
+
+// Who a GM may let into a homebrew Megaform (mechanics/vehicles/megaform-participants.mjs#MEGAFORM_JOIN_TYPES).
+E20.megaformJoinTypes = {
+  zord: "TYPES.Actor.zord",
+  vehicle: "TYPES.Actor.vehicle",
+  playerCharacter: "TYPES.Actor.playerCharacter",
+  npc: "TYPES.Actor.npc",
+};
+preLocalize("megaformJoinTypes");
 
 // Megaform Trait options a Zord with the Combiner Zord Feature can contribute when it
 // joins a Megaform. The base six (coreAbility through move) are from the Power Rangers Core

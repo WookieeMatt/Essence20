@@ -1,4 +1,5 @@
 import { personalStoryPoints, spendPersonalStoryPoint } from "../../rules/plugins/resources/personal-story-points.mjs";
+import { lineRule } from "./custom-game-lines.mjs";
 /**
  * The world's shared Story Point pool, and the GM's own points.
  *
@@ -21,7 +22,7 @@ import { personalStoryPoints, spendPersonalStoryPoint } from "../../rules/plugin
  * order, for an honest upfront message.
  */
 
-import { getGameLine } from "../../settings.js";
+import { getGameLineId } from "../../settings.js";
 
 /**
  * The Party that holds the pool.
@@ -265,7 +266,7 @@ async function spend(amount, actorName, say = true, actorUuid = null) {
  * @param {string} actorName
  */
 async function spendGm(amount, actorName, say = true) {
-  if (!hasGmPool(getGameLine())) {
+  if (!hasGmPool(getGameLineId())) {
     return;
   }
 
@@ -299,7 +300,7 @@ async function grant(amount, actorName) {
  * @param {string} actorName
  */
 async function grantGm(amount, actorName) {
-  if (!hasGmPool(getGameLine())) {
+  if (!hasGmPool(getGameLineId())) {
     return;
   }
 
@@ -319,11 +320,11 @@ async function grantGm(amount, actorName) {
  * Power Rangers CRB p.91, Transformers CRB p.105). The My Little Pony CRB does not: Friendship
  * Points are the players' alone, and the book has no GM pool at all. A tracker that shows GM
  * Points to a Friend Group is showing a mechanic that line does not have.
- * @param {string} line   From getGameLine(); "" when no line is set.
+ * @param {string} line   From getGameLineId(); "" when no line is set.
  * @returns {boolean}
  */
 export function hasGmPool(line) {
-  return line != 'myLittlePony';
+  return !!lineRule(line, 'gmStoryPool');
 }
 
 /**
@@ -335,7 +336,7 @@ export function hasGmPool(line) {
  * system knows who the Player Characters are; this is what the pool living on the Party makes
  * possible at all.
  * @param {number} memberCount   Player Characters on the primary Party's roster.
- * @param {string} line   From getGameLine().
+ * @param {string} line   From getGameLineId().
  * @returns {Object} Update data for the Party.
  */
 export function sessionResetUpdate(memberCount, line) {
@@ -350,21 +351,53 @@ export function sessionResetUpdate(memberCount, line) {
 /*  Who spends from which pool                  */
 /* -------------------------------------------- */
 
-/** The actor types on the players' side of the table. Everything else is the GM's. */
+/** The actor types on the players' side of the table. Everything else is the GM's, but for CREWED_TYPES. */
 const PLAYER_TYPES = ["playerCharacter", "companion"];
+
+/** Machines that take the side of whoever is aboard: a vehicle, a Zord, a Megaform (whose system.actors are its Zords). */
+const CREWED_TYPES = ["vehicle", "zord", "megaform"];
+
+function aboard(actor) {
+  return Object.values(actor?.system?.actors ?? {}).map(entry => {
+    try {
+      return entry?.uuid ? globalThis.fromUuidSync?.(entry.uuid, { strict: false }) ?? null : null;
+    } catch (error) {
+      return null;
+    }
+  }).filter(Boolean);
+}
+
+/**
+ * Whether a vehicle, Zord or Megaform is the players': a player owns it, or a player-side character rides in it (or,
+ * for a Megazord, in one of its Zords). The GM's pool grows when "NPC personalities" Critically Succeed (PR CRB p.93) -
+ * the Rangers' Megazord isn't one.
+ */
+function isPlayerMachine(actor, depth = 0) {
+  if (actor?.hasPlayerOwner) {
+    return true;
+  }
+
+  return depth < 2 && aboard(actor).some(rider => PLAYER_TYPES.includes(rider.type)
+    || (CREWED_TYPES.includes(rider.type) && isPlayerMachine(rider, depth + 1)));
+}
 
 /**
  * Which pool an actor draws on.
  *
  * Players and GM can each always spend their own Story Points (GI Joe CRB p.127) - THEIR points. A Player Character spends the table's shared pool; an NPC, vehicle or
- * Threat under the GM's hand spends the GM's own. An actor with no type at all (a bare test
- * double, or a chat card with no speaker) is taken to be a player's.
+ * Threat under the GM's hand spends the GM's own. A vehicle, Zord or Megaform the players own or ride in is theirs
+ * (isPlayerMachine). An actor with no type at all (a bare test double, or a chat card with no speaker) is taken to be
+ * a player's.
  * @param {?Actor} actor
  * @returns {"story"|"gm"}
  */
 export function poolFor(actor) {
   const type = actor?.type;
-  return !type || PLAYER_TYPES.includes(type) ? "story" : "gm";
+  if (!type || PLAYER_TYPES.includes(type)) {
+    return "story";
+  }
+
+  return CREWED_TYPES.includes(type) && isPlayerMachine(actor) ? "story" : "gm";
 }
 
 /**
@@ -383,7 +416,7 @@ export function canSpendForActor(actor, amount = 1) {
   }
 
   if (poolFor(actor) === "gm") {
-    return !!game.user?.isGM && hasGmPool(getGameLine()) && getGmPoints() >= amount;
+    return !!game.user?.isGM && hasGmPool(getGameLineId()) && getGmPoints() >= amount;
   }
 
   return canWriteStoryPoints() && hasStoryPointsAvailable(amount);
@@ -412,11 +445,11 @@ export function spendForActor(actor, amount = 1, options = {}) {
  * GI Joe (p.127) and Transformers (p.105) offer +5 to a Defense before the roll or +1 after it.
  * Power Rangers (p.91) keeps only the +5, spent before results are announced, and My Little Pony (p.118) has only its scene-long +5.
  * A world with no line set gets the core-rules answer.
- * @param {string} line   From getGameLine().
+ * @param {string} line   From getGameLineId().
  * @returns {boolean}
  */
 export function defenseBoostAfterRoll(line) {
-  return !['powerRangers', 'myLittlePony'].includes(line);
+  return !!lineRule(line, 'defenseBoostAfterRoll');
 }
 
 /**
@@ -424,11 +457,11 @@ export function defenseBoostAfterRoll(line) {
  *
  * Only My Little Pony: "Add +5 to any single Defense for the scene" (MLP CRB p.118). In the
  * other three books it is spent per roll.
- * @param {string} line   From getGameLine().
+ * @param {string} line   From getGameLineId().
  * @returns {boolean}
  */
 export function defenseBoostLastsScene(line) {
-  return line === 'myLittlePony';
+  return !!lineRule(line, 'defenseBoostLastsScene');
 }
 
 /**
@@ -436,11 +469,11 @@ export function defenseBoostLastsScene(line) {
  *
  * Power Rangers only (PR CRB p.91): one Story Point per team member triggers a Grid Power bloom,
  * 1d2 Personal Power for each member.
- * @param {string} line   From getGameLine().
+ * @param {string} line   From getGameLineId().
  * @returns {boolean}
  */
 export function hasGridPowerBloom(line) {
-  return line === 'powerRangers';
+  return !!lineRule(line, 'gridPower');
 }
 
 /**

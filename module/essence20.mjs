@@ -1,4 +1,6 @@
-import { runChatDecorators as runExtChatDecorators, runMissionAdvanced, runSceneAdvanced } from "./mechanics/item-hooks.mjs";
+import GameLinesConfig from "./apps/game-lines-config.mjs";
+import HomebrewExport from "./apps/homebrew-export.mjs";
+import { registerRollSources, runChatDecorators as runExtChatDecorators, runMissionAdvanced, runSceneAdvanced } from "./mechanics/item-hooks.mjs";
 // Every extension module registers itself on import (items/index.mjs).
 import "./items/index.mjs";
 // Item rules (system.rules) - one more extension, plus their add/remove lifecycle (docs/RULES_ENGINE_PLAN.md).
@@ -10,7 +12,9 @@ import "./rules/reactions.mjs";
 import "./rules/actions.mjs";
 import { linkExistingCopies, loadSourceIndexes } from "./rules/inherit.mjs";
 import { registerRuleHelper } from "./rules/code.mjs";
-import { registerCheck, setWorldLookups } from "./rules/predicate.mjs";
+import { registerRuleType } from "./rules/types.mjs";
+import { houseRuleEnabled, houseRules, registerHouseRule } from "./rules/house-rules.mjs";
+import { registerCheck, registerTag, setWorldLookups } from "./rules/predicate.mjs";
 import { useAllyLookup } from "./rules/links.mjs";
 import { hasActiveEnvironmentalExpertise, isKnownOutsideEnvironmentOfExpertise } from "./mechanics/world/environmental-expertise.mjs";
 import { isCannoneerDugIn } from "./items/defenses/cannoneer-dig-in.mjs";
@@ -40,7 +44,7 @@ import { prerequisiteText } from "./rules/prerequisites.mjs";
 import { isRecklessAbandonActive } from "./items/rolls/reckless-abandon.mjs";
 import { noticeEssenceBases } from "./mechanics/vehicles/machine-essences.mjs";
 import "./rules/plugins/index.mjs";
-import { setStoryPointHelpers } from "./rules/steps.mjs";
+import { registerStep, setStoryPointHelpers } from "./rules/steps.mjs";
 import { canSpendForActor, canWriteStoryPoints, poolFor, requestStoryPointGrant, spendForActor } from "./mechanics/resources/story-points.mjs";
 import { getEnvironment, getTerrain } from "./mechanics/world/environment.mjs";
 import { getNearbyAllyTokens } from "./mechanics/combat/nearby-allies.mjs";
@@ -171,11 +175,17 @@ import { handleSetActionLedger, isAiming } from "./mechanics/actions/action-econ
 import "./mechanics/combat/defense-choice.mjs";
 // Deleted actors come off the rosters (crew, Zords, Megaform members, Party) that listed them.
 import "./mechanics/world/roster-refs.mjs";
+// Words per line: sheets and chat cards in their line's words (Game Lines > Words).
+import "./mechanics/resources/line-terms-hooks.mjs";
+import "./mechanics/resources/line-look-hooks.mjs";
 // Import Compendium Browser
 import Essence20CompendiumBrowser from "./apps/compendium-browser.mjs";
 import StartingEssences from "./apps/starting-essences.mjs";
 import StatBlockImporter from "./apps/stat-block-importer.mjs";
 import ThreatBuilder from "./apps/threat-builder.mjs";
+import MissionGenerator from "./apps/mission-generator.mjs";
+import RaceTracker from "./apps/race-tracker.mjs";
+import { episodeToolsOn } from "./mechanics/campaign/episode-tools.mjs";
 import { threatApi } from "./mechanics/characters/threat-api.mjs";
 import { canSwapTokenForm, swapTokenForm } from "./mechanics/characters/monster-grow-swap.mjs";
 // Import helper/utility classes and constants.
@@ -186,7 +196,7 @@ import { enrichCheck, onCheckLinkClick, onCheckSendToChat } from "./util/enriche
 import { preloadHandlebarsTemplates } from "./util/templates.mjs";
 import { applyVisionToTokens } from "./mechanics/world/token-sync.mjs";
 import { getNumActions } from "./mechanics/actions/action-counts.mjs";
-import { syncAutoBlindStatus, syncAutoImmobilizedStatus } from "./mechanics/combat/linked-status-sync.mjs";
+import { isLinkedStatusClient, syncAutoBlindStatus, syncAutoImmobilizedStatus } from "./mechanics/combat/linked-status-sync.mjs";
 import { canUsePerk, hasItemUse } from "./mechanics/resources/banked-buffs.mjs";
 import { canUsePower } from "./mechanics/characters/power-use.mjs";
 import { getWeaponEffectDamages } from "./mechanics/combat/damage-display.mjs";
@@ -204,6 +214,7 @@ import { isImmuneToCondition } from "./mechanics/combat/condition-immunity.mjs";
 import { performPreLocalization } from "./util/localize.mjs";
 import { migrateWorld } from "./migration.mjs";
 import { expireAoeRegions, expireAoeRegionsForScene, reconcileAoeRegions } from "./mechanics/combat/aoe-expiry.mjs";
+import { syncAoeRegionsHidden } from "./mechanics/combat/aoe-targeting.mjs";
 import { applyThemeClass, insertSettingGroupHeadings, migrateSheetThemeSetting, refreshChatMessageThemes, registerSettings, refreshOpenThemeWrappers, setting } from "./settings.js";
 import { updateRoleCache } from "./util/utils.mjs";
 import { registerEssence20Tours, sweepTourDemoContent } from "./tours/index.mjs";
@@ -311,6 +322,12 @@ Hooks.once("init", async function () {
   game.essence20 = {
     // Item rules' Code helpers - any module or world script can add one (rules/code.mjs).
     registerRuleHelper,
+    // The rules engine, for modules (docs/ARCHITECTURE.md, "Extending the rules engine"): new rule types, steps, tags and
+    // roll sources, and house rules the GM switches on for every actor (rules/house-rules.mjs).
+    rules: {
+      registerRuleType, registerStep, registerTag, registerRollSources, registerRuleHelper,
+      registerHouseRule, houseRuleEnabled, houseRules,
+    },
     // A Group Skill Test for the selected tokens (or the given actors) - mechanics/rolls/group-tests.mjs.
     groupSkillTest: (actors = null) => startGroupTest(actors),
     Essence20Actor,
@@ -318,6 +335,9 @@ Hooks.once("init", async function () {
     Essence20Combatant,
     Essence20Item,
     CompendiumBrowser: Essence20CompendiumBrowser,
+    // The homebrew authoring windows, for the Essence20 Homebrew module to put under Configure Settings - the
+    // system registers no menu for them (settings.js).
+    homebrew: { GameLinesConfig, HomebrewExport },
     rollItemMacro,
     // Developer tooling: cross-checks the Effect Wizard's catalog against the actor DataModels it
     // claims to describe, in both directions. See mechanics/characters/effect-catalog-audit.mjs.
@@ -365,8 +385,20 @@ Hooks.once("init", async function () {
       carrierOf: async rider => (await import("./mechanics/vehicles/alt-mode-crew.mjs")).carrierOf(rider)?.carrier ?? null,
       capacity: async transformer => (await import("./mechanics/vehicles/alt-mode-crew.mjs")).crewCapacity(transformer),
     },
+    // Riding a creature (homebrew mounts) - mechanics/companions/mounts.mjs.
+    mounts: {
+      mount: async (mount, rider, options) => (await import("./mechanics/companions/mounts.mjs")).mountUp(mount, rider, options),
+      dismount: async (mount, rider, options) => (await import("./mechanics/companions/mounts.mjs")).dismount(mount, rider, options),
+      mountOf: async rider => (await import("./mechanics/companions/mounts.mjs")).mountOf(rider)?.mount ?? null,
+      ridersOf: async mount => (await import("./mechanics/companions/mounts.mjs")).ridersOf(mount),
+    },
     // Building Threats: what the Threat Builder and the Monster Grow dialog do - mechanics/characters/threat-api.mjs.
     threats: threatApi(actor => ThreatBuilder.open(actor)),
+    // The episode tools (mechanics/campaign/episode-tools.mjs), whether or not their buttons are on.
+    episode: {
+      missions: () => MissionGenerator.open(),
+      race: () => RaceTracker.open(),
+    },
     // A Megaform (Megazord or Combiner) taking the field and leaving it: its members' tokens on the viewed scene swap for
     // its own, and back - through the GM for a player (mechanics/vehicles/megaform-join.mjs).
     megaform: {
@@ -763,6 +795,10 @@ Hooks.once("ready", async function () {
      GM runs once for everyone) - every browser has its own copy to carry across. */
   await migrateSheetThemeSetting();
 
+  // Settings an active module recommends (an Export Homebrew module's): offered to the GM once per version.
+  import("./mechanics/export/module-settings.mjs").then(({ offerModuleSettings }) => offerModuleSettings())
+    .catch(error => console.error("Essence20 | Offering module settings failed", error));
+
   /* Catch any lingering Area of Effect region that should have expired while nobody was logged in,
      or whose expiry was missed because no GM was connected at the time. */
   reconcileAoeRegions();
@@ -922,6 +958,38 @@ function addStatBlockImporterFooterButton(app, html) {
 
 Hooks.on("renderActorDirectory", addStatBlockImporterFooterButton);
 
+// The episode tools' buttons, when the GM has them on: the Mission Generator on the Journal tab's footer, the Race and
+// Chase Tracker in the Token controls.
+Hooks.on("renderJournalDirectory", (app, html) => {
+  const footer = html.querySelector('[data-application-part="footer"]');
+  if (!episodeToolsOn() || !footer || footer.querySelector(".essence20-open-mission-generator")) {
+    return;
+  }
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.classList.add("essence20-open-mission-generator");
+  button.innerHTML = `<i class="fa-solid fa-scroll" inert></i><span>${game.i18n.localize("E20.MissionTitle")}</span>`;
+  button.addEventListener("click", () => MissionGenerator.open());
+  footer.appendChild(button);
+});
+
+Hooks.on("getSceneControlButtons", (controls) => {
+  if (!episodeToolsOn() || !controls.tokens) {
+    return;
+  }
+
+  controls.tokens.tools.e20RaceTracker = {
+    name: "e20RaceTracker",
+    title: "E20.RaceTitle",
+    icon: "fa-solid fa-flag-checkered",
+    order: Object.keys(controls.tokens.tools).length,
+    button: true,
+    visible: true,
+    onChange: () => RaceTracker.open(),
+  };
+});
+
 /**
  * "Make My Monster Grow" on the token HUD - the in-combat half (mode B). Only offered for a
  * token whose Threat actually has a linked other form, so the HUD stays clean for everything
@@ -1016,7 +1084,8 @@ function refreshMegaformsLinkedToActor(actorUuid) {
   for (const megaform of game.actors.filter(actor => actor.type == 'megaform')) {
     const isLinked = Object.values(megaform.system.actors).some(entry => entry.uuid == actorUuid);
     if (isLinked) {
-      megaform.prepareData();
+      // reset(): prepareData() alone would apply the Megaform's own Active Effects again on top of the last pass.
+      megaform.reset();
       megaform.sheet.render(false);
     }
   }
@@ -1148,16 +1217,17 @@ Hooks.on("preCreateActiveEffect", (effect, data) => {
 });
 
 for (const hookName of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
-  Hooks.on(hookName, (effect) => {
+  Hooks.on(hookName, (effect, ...args) => {
     /* Status toggles (Asleep, Unconscious, etc.) apply as ActiveEffects on the actor rather than
        Item changes, so they need their own hook to trigger the vision-grant push. syncAutoBlindStatus
        additionally keeps the real "blinded" status in sync with Asleep/Unconscious, reusing
        Foundry's own working Blind vision-block instead of reinventing it (see mechanics/world/token-sync.mjs
        for why sight.enabled=false alone doesn't actually block a token's perception). This create/
        delete's its own ActiveEffect, which re-fires this same hook - safe since both functions are
-       idempotent no-ops once the actor's state already matches. */
+       idempotent no-ops once the actor's state already matches. Only one client does it (the userId is each hook's last
+       argument) - every client adding its own Blinded is how a Defeated PC got one per connected user. */
     const parent = effect.parent;
-    if (parent instanceof Actor) {
+    if (parent instanceof Actor && isLinkedStatusClient(args.at(-1))) {
       applyVisionToTokens(parent);
       syncAutoBlindStatus(parent);
       // Restrained implies Immobilized (GI Joe CRB, Conditions, p.226) - see
@@ -1265,6 +1335,10 @@ Hooks.on("deleteCombat", (combat) => {
 Hooks.on("updateWorldTime", () => {
   expireAoeRegions();
 });
+
+/* A lingering emanation is hidden/revealed along with its caster - Foundry 14.371 stopped doing
+   this for attached Regions. See syncAoeRegionsHidden in mechanics/combat/aoe-targeting.mjs. */
+Hooks.on("updateToken", syncAoeRegionsHidden);
 
 /* Reaches the Effect Wizard from an effect that already exists, for adding another change to it
    later. Deliberately a header-control entry on Foundry's own ActiveEffectConfig rather than a
@@ -1479,7 +1553,10 @@ async function createItemMacro(data, slot) {
   const item = await fromUuid(data.uuid);
 
   // Create the macro command
-  const command = `game.essence20.rollItemMacro("${item._id}", "${item.name}");`;
+  // JSON.stringify, not bare quotes: a name with a " in it ("Snake Attack" Air-to-Surface Missile)
+  // made invalid JavaScript, which Foundry rejects at Macro creation. Plain names come out identical,
+  // so the lookup below still finds macros made before this change.
+  const command = `game.essence20.rollItemMacro(${JSON.stringify(item._id)}, ${JSON.stringify(item.name)});`;
   let macro = game.macros.find(
     (m) => m.name === item.name && m.command === command,
   );
@@ -1489,6 +1566,9 @@ async function createItemMacro(data, slot) {
       type: "script",
       img: item.img,
       command: command,
+      // Foundry 14.371 stopped treating a Macro's author as an implicit OWNER - ownership alone
+      // governs it - so the dragging user has to be granted it or they can't see their own button.
+      ownership: { [game.user.id]: CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER },
       flags: { "essence20.itemMacro": true },
     });
   }

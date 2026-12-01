@@ -1,8 +1,10 @@
+import { storedNumber } from "./effect-boosted-fields.mjs";
 import { afterSpectrumShifted, spectrumShiftedRetains } from "../mechanics/characters/spectrum-shifted.mjs";
 import { essenceRedirect } from "../mechanics/resources/grants.mjs";
+import { roleGrantsMorph, roleRule } from "../mechanics/resources/custom-game-lines.mjs";
 import ChoicesSelector from "../apps/choices-selector.mjs";
 import EssenceProgressionSelector from "../apps/essence-progression-selector.mjs";
-import { createItemCopies, deleteAttachmentsForItem } from "./attachment-handler.mjs";
+import { createItemCopies, deleteAttachmentsForItem, offerChoiceSwitches } from "./attachment-handler.mjs";
 import MultiEssenceSelector from "../apps/multi-essence-selector.mjs";
 import { onPerkDelete, onPerkDrop } from "./perk-handler.mjs";
 import { onFactionDrop } from "./faction-handler.mjs";
@@ -114,9 +116,9 @@ export async function performSpectrumShift(actor, newRole) {
   // Role version updates (canMorph/canSpellcast/canQualify) - in practice a Spectrum Shift
   // always stays within the same game line, so this is usually a no-op.
   await actor.update({
-    "system.canMorph": newRole.system.version == 'powerRangers',
-    "system.canSpellcast": newRole.system.version == 'myLittlePony',
-    "system.canQualify": newRole.system.version == 'giJoe',
+    "system.canMorph": roleGrantsMorph(newRole),
+    "system.canSpellcast": !!roleRule(newRole, 'canSpellcast'),
+    "system.canQualify": !!roleRule(newRole, 'canQualify'),
   });
 }
 
@@ -149,9 +151,9 @@ export async function setRoleValues(role, actor, newLevel=null, previousLevel=nu
     const totalChange = roleValueChange(currentEssenceLevel, role.system.essenceLevels[roleEssence], previousLevel);
     // Cordial / Rough and Takes No Guff move an increase to another Essence (mechanics/resources/grants.mjs).
     const essence = totalChange > 0 ? essenceRedirect(actor, role, roleEssence) : roleEssence;
-    const essenceMax = actor.system.essences[essence].max + totalChange;
+    const essenceMax = storedNumber(actor, `system.essences.${essence}.max`) + totalChange;
     const essenceMaxString = `system.essences.${essence}.max`;
-    const essenceValue = actor.system.essences[essence].value+ totalChange;
+    const essenceValue = storedNumber(actor, `system.essences.${essence}.value`) + totalChange;
     const essenceString = `system.essences.${essence}.value`;
     await actor.update({
       [essenceString]: essenceValue,
@@ -160,13 +162,14 @@ export async function setRoleValues(role, actor, newLevel=null, previousLevel=nu
   }
 
   if (role.system.powers.personal.starting) {
-    const totalChange = roleValueChange(currentEssenceLevel, role.system.powers.personal.levels, previousLevel);
-    let newPersonalPowerMax = 0;
-    if (actor.system.powers.personal.max > 0) {
-      newPersonalPowerMax = actor.system.powers.personal.max + role.system.powers.personal.increase * totalChange;
-    } else {
-      newPersonalPowerMax = role.system.powers.personal.starting;
-    }
+    const personal = role.system.powers.personal;
+    // The stored maximum: the one shown includes Power Battery, Grid Connection and the like, and writing that back
+    // made every level change keep their bonus for good.
+    const storedMax = storedPersonalPowerMax(actor);
+    const newPersonalPowerMax = storedMax > 0
+      ? Math.max(0, storedMax + personal.increase * roleValueChange(currentEssenceLevel, personal.levels, previousLevel))
+      // None yet: everything this Role gives up to the level reached, not just its starting amount.
+      : personal.starting + personal.increase * roleValueChange(currentEssenceLevel, personal.levels, null);
 
     await actor.update({
       "system.powers.personal.max": newPersonalPowerMax,
@@ -176,7 +179,7 @@ export async function setRoleValues(role, actor, newLevel=null, previousLevel=nu
 
   if (role.system.adjustments.health.length) {
     const totalChange = roleValueChange(currentEssenceLevel, role.system.adjustments.health, previousLevel);
-    const newHealthBonus = actor.system.health.bonus + totalChange;
+    const newHealthBonus = storedNumber(actor, "system.health.bonus") + totalChange;
 
     await actor.update({
       "system.health.bonus": newHealthBonus,
@@ -251,6 +254,11 @@ export async function setRoleValues(role, actor, newLevel=null, previousLevel=nu
  *                                    time a level change was processed
  * @returns {Number} The number of level changes
  */
+/** The actor's stored Maximum Personal Power. */
+export function storedPersonalPowerMax(actor) {
+  return storedNumber(actor, "system.powers.personal.max");
+}
+
 export function roleValueChange(currentLevel, arrayLevels, lastProcessedLevel=null) {
   const levelDiff = currentLevel - lastProcessedLevel;
   if (!levelDiff) {
@@ -388,8 +396,8 @@ export async function _setFocusValues(focus, actor, newLevel=null, previousLevel
   // here to raise/lower at all.
   if (actor.system.focusEssence) {
     const totalChange = roleValueChange(actor.system.level, focus.system.essenceLevels, previousLevel);
-    const essenceMax = actor.system.essences[actor.system.focusEssence].max + totalChange;
-    const essenceValue = actor.system.essences[actor.system.focusEssence].value + totalChange;
+    const essenceMax = storedNumber(actor, `system.essences.${actor.system.focusEssence}.max`) + totalChange;
+    const essenceValue = storedNumber(actor, `system.essences.${actor.system.focusEssence}.value`) + totalChange;
     const essenceMaxString = `system.essences.${actor.system.focusEssence}.max`;
     const essenceValueString = `system.essences.${actor.system.focusEssence}.value`;
 
@@ -546,18 +554,30 @@ export async function onRoleDrop(actor, role, dropFunc) {
     });
   }
 
-  // Role version updates
-  if (role.system.version =='powerRangers') {
+  // Role version updates. Morph: a Power Rangers Role, or one on a homebrew line whose characters Morph.
+  if (roleGrantsMorph(role)) {
     await actor.update({
       "system.canMorph": true,
     });
-  } else if (role.system.version =='myLittlePony') {
+  }
+
+  // Spells and Qualifications: by the line's rules switches (line-profiles.mjs) - My Little Pony and G.I. Joe.
+  if (roleRule(role, 'canSpellcast')) {
     await actor.update({
       "system.canSpellcast": true,
     });
-  } else  if (role.system.version == 'giJoe') {
+  }
+
+  if (roleRule(role, 'canQualify')) {
     await actor.update({
       "system.canQualify": true,
+    });
+  }
+
+  // A line whose characters transform from the start (GoBots): the Alt Modes tab and Transform button now.
+  if (roleRule(role, 'canTransform') && 'canTransform' in (actor.system ?? {})) {
+    await actor.update({
+      "system.canTransform": true,
     });
   }
 
@@ -615,9 +635,12 @@ export async function onLevelChange(actor, newLevel) {
     return;
   }
 
+  // Each Role's own [previous, new] perk levels, for the Choice Group switches offered at the end.
+  const perkLevels = [];
   if (!additiveRole) {
     // The common case: a single Role, unchanged from before this Actor could have a second one.
     await setRoleValues(baseRole, actor, newLevel, previousLevel);
+    perkLevels.push([baseRole, previousLevel, newLevel]);
   } else {
     // An additive Role (e.g. Old Hand) is present: its own level runs independently of the
     // Actor's real level, starting at 1 the level it was dropped
@@ -632,6 +655,7 @@ export async function onLevelChange(actor, newLevel) {
 
     await setRoleValues(baseRole, actor, newLevel, previousLevel, null, effectiveBaseRoleLevel, previousEffectiveBaseRoleLevel);
     await setRoleValues(additiveRole, actor, additiveLevel, previousAdditiveLevel, additiveLevel, additiveLevel);
+    perkLevels.push([baseRole, previousEffectiveBaseRoleLevel, effectiveBaseRoleLevel], [additiveRole, previousAdditiveLevel, additiveLevel]);
   }
 
   const focus = actor.items.documentsByType.focus;
@@ -650,6 +674,11 @@ export async function onLevelChange(actor, newLevel) {
   if (newLevel > previousLevel) {
     const { offerZordGrowth } = await import("../mechanics/vehicles/zord-growth.mjs");
     await offerZordGrowth(actor);
+
+    // A Spectrum Modification can also be taken "when you Level up" (A Jump Through Time p.47).
+    for (const [role, before, after] of perkLevels) {
+      await offerChoiceSwitches(actor, role, before, after);
+    }
   }
 }
 
@@ -688,8 +717,8 @@ export async function onRoleDelete(actor, role) {
   // Essence updates
   for (const essence in role.system.essenceLevels) {
     const totalDecrease = roleValueChange(0, role.system.essenceLevels[essence], previousLevel);
-    const essenceMaxValue = Math.max(0, actor.system.essences[essence].max + totalDecrease);
-    const essenceValue = Math.max(0, actor.system.essences[essence].value + totalDecrease);
+    const essenceMaxValue = Math.max(0, storedNumber(actor, `system.essences.${essence}.max`) + totalDecrease);
+    const essenceValue = Math.max(0, storedNumber(actor, `system.essences.${essence}.value`) + totalDecrease);
     const essenceMaxString = `system.essences.${essence}.max`;
     const essenceString = `system.essences.${essence}.value`;
 
@@ -703,17 +732,28 @@ export async function onRoleDelete(actor, role) {
   // Old Hand) shouldn't turn off canMorph/canSpellcast/canQualify out from under a base Role
   // that's still there granting the exact same flag.
   if (!isAdditive) {
-    if (role.system.version =='powerRangers') {
+    if (roleGrantsMorph(role)) {
       await actor.update({
         "system.canMorph": false,
       });
-    } else if (role.system.version =='myLittlePony') {
+    }
+
+    if (roleRule(role, 'canSpellcast')) {
       await actor.update({
         "system.canSpellcast": false,
       });
-    } else if (role.system.version == 'giJoe') {
+    }
+
+    if (roleRule(role, 'canQualify')) {
       await actor.update({
         "system.canQualify": false,
+      });
+    }
+
+    // Transforming stays while an Alt Mode does (one from an Origin or dropped on its own).
+    if (roleRule(role, 'canTransform') && 'canTransform' in (actor.system ?? {})) {
+      await actor.update({
+        "system.canTransform": actor.items.some(item => item.type == 'altMode'),
       });
     }
 
@@ -730,7 +770,7 @@ export async function onRoleDelete(actor, role) {
   // Personal Power updates
   if (role.system.powers.personal.starting) {
     const totalDecrease = roleValueChange(0, role.system.powers.personal.levels, previousLevel);
-    const newPersonalPowerMax = Math.max(0, parseInt(actor.system.powers.personal.max) - role.system.powers.personal.starting + (role.system.powers.personal.increase * totalDecrease));
+    const newPersonalPowerMax = Math.max(0, storedPersonalPowerMax(actor) - role.system.powers.personal.starting + (role.system.powers.personal.increase * totalDecrease));
 
     await actor.update({
       "system.powers.personal.max": newPersonalPowerMax,
@@ -771,7 +811,7 @@ export async function onRoleDelete(actor, role) {
   // Health updates
   if (role.system.adjustments.health.length) {
     const totalDecrease = roleValueChange(0, role.system.adjustments.health, previousLevel);
-    const newHealthBonus = Math.max(0, actor.system.health.bonus + totalDecrease);
+    const newHealthBonus = Math.max(0, storedNumber(actor, "system.health.bonus") + totalDecrease);
 
     await actor.update({
       "system.health.bonus": newHealthBonus,

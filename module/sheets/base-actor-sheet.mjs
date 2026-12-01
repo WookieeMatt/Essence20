@@ -7,6 +7,8 @@ const MIN_LEVEL = 1;
 const MAX_LEVEL = 20;
 
 import Essence20CompendiumBrowser from "../apps/compendium-browser.mjs";
+// Copy Stat Block in the header's ⋮ menu for NPCs, Zords and vehicles (registers its own hook).
+import "../mechanics/characters/stat-block-share.mjs";
 import { useGearNanomitePower } from "../items/gear/nanomite-gear.mjs";
 import MonsterGrowDialog from "../apps/monster-grow-dialog.mjs";
 import ThreatBuilder from "../apps/threat-builder.mjs";
@@ -78,7 +80,9 @@ import { nestSubPerks, withSubPerksUnderParents } from "../mechanics/characters/
 import { missingFocusPickLevels, syncFocusSkillPicks } from "../mechanics/characters/focus-skills.mjs";
 import { currentEssence, currentEssenceUpdate, tracksEssenceDamage } from "../mechanics/combat/essence-current.mjs";
 import * as altModeCrew from "../mechanics/vehicles/alt-mode-crew.mjs";
+import * as mounts from "../mechanics/companions/mounts.mjs";
 import { botSizeFor, fullMovement, movementChoiceIndex, movementLabel } from "../items/shared/alt-mode-chassis.mjs";
+import { baseSizeFor, sizeBeforeRules } from "../rules/plugins/effects/size.mjs";
 
 export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsApplicationMixin(ActorSheetV2)) {
   static DEFAULT_OPTIONS = {
@@ -108,6 +112,8 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
       levelUp: this.#onLevelUp,
       morph: this.#onMorph,
       perkUse: this.#onPerkUse,
+      craftMagicBauble: this.#onCraftMagicBauble,
+      buildSorcerousFocus: this.#onBuildSorcerousFocus,
       recharge: this.#onRecharge,
       recoverSpellcastingDownshift: this.#onRecoverSpellcastingDownshift,
       rest: this.#onRest,
@@ -138,6 +144,9 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
       aboardEscape: this.#onAboardEscape,
       aboardAssist: this.#onAboardAssist,
       aboardOpen: this.#onAboardOpen,
+      mountDismount: this.#onMountDismount,
+      mountOpen: this.#onMountOpen,
+      mountRiderOff: this.#onMountRiderOff,
       zordAutoFeatures: this.#onZordAutoFeatures,
       summonContact: this.#onSummonContact,
       systemActorOpen: this.#onSystemActorOpen,
@@ -443,6 +452,24 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
   _processFormData(event, form, formData) {
     const submitData = keepEffectBoostsOutOfSource(super._processFormData(event, form, formData), this.actor);
     foundry.utils.deleteProperty(submitData, "system.level");
+    // The Size select shows the size Size rules make (Titanspark); what is stored is the size before them.
+    const shownSize = foundry.utils.getProperty(submitData, "system.size");
+    if (shownSize) {
+      const stored = this.actor._source.system?.size;
+      const base = baseSizeFor(this.actor, shownSize);
+      if (!base) {
+        ui.notifications.warn(game.i18n.format("E20.SizeUnreachable", {
+          name: this.actor.name, size: game.i18n.localize(CONFIG.E20.actorSizes[shownSize] ?? shownSize),
+        }));
+      }
+
+      if (!base || base == stored) {
+        foundry.utils.deleteProperty(submitData, "system.size");
+      } else {
+        foundry.utils.setProperty(submitData, "system.size", base);
+      }
+    }
+
     // A Zord's / Vehicle's current Essence is its score less the damage taken (mechanics/combat/essence-current.mjs):
     // the typed current amount is stored as that damage, against the score shown when it was typed.
     const typedCurrent = submitData.essenceCurrent;
@@ -627,6 +654,11 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
     const context = await super._prepareContext(options);
     // Make all the Essence20 consts accessible
     context.config = CONFIG.E20;
+    // The size before Size rules (Titanspark), for the header's Size label.
+    const sizeBefore = sizeBeforeRules(this.actor);
+    context.sizeBeforeRules = sizeBefore && game.i18n.format("E20.SizeBeforeRules", {
+      size: game.i18n.localize(CONFIG.E20.actorSizes[sizeBefore.size] ?? sizeBefore.size), sources: sizeBefore.sources.join(", "),
+    });
 
     // Use a safe clone of the actor data for further operations.
     const actorData = this.actor.toObject(false);
@@ -685,6 +717,9 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
     // header's line for whoever is aboard one.
     context.altCrew = altModeCrew.crewSheetContext(this.document);
     context.aboard = altModeCrew.aboardSheetContext(this.document);
+    // Riding a creature (mechanics/companions/mounts.mjs): the rider's "Riding ..." line and the mount's "Ridden by ..." one.
+    context.riding = mounts.ridingSheetContext(this.document);
+    context.mountRiders = mounts.ridersSheetContext(this.document);
 
     context.canMorphOrTransform = context.document.system.canMorph || context.document.system.canTransform;
 
@@ -1157,6 +1192,27 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
     onPerkUseClick(target, this);
   }
 
+  /** Make a Magic Bauble from the clicked spell (items/magic/magic-baubles.mjs). */
+  static async #onCraftMagicBauble(event, target) {
+    const spell = this.actor.items.get(target.dataset.id);
+    if (!this.document.isOwner || !spell) {
+      return;
+    }
+
+    const { craftMagicBauble } = await import("../items/magic/magic-baubles.mjs");
+    await craftMagicBauble(this.actor, spell);
+  }
+
+  /** The Powers tab's Build Focus button: the Sorcery Perk's focus builder (items/magic/sorcerous-focus.mjs). */
+  static async #onBuildSorcerousFocus() {
+    if (!this.document.isOwner) {
+      return;
+    }
+
+    const { buildFocusFromSheet } = await import("../items/magic/sorcerous-focus.mjs");
+    await buildFocusFromSheet(this.actor);
+  }
+
   static #onRoll(event) {
     if (this.document.isOwner) {
       onRoll(event, this.document);
@@ -1257,6 +1313,28 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
   /** The header's Assist Driving (the Driver's own sheet). */
   static async #onAboardAssist() {
     await altModeCrew.assistDriving(this.document);
+  }
+
+  /** The header's Dismount (a rider's own sheet). */
+  static async #onMountDismount() {
+    const riding = mounts.mountOf(this.document);
+    if (riding) {
+      await mounts.dismount(riding.mount, this.document);
+    }
+  }
+
+  /** The header's mount or rider name: its sheet. */
+  static async #onMountOpen(event, target) {
+    const uuid = target.dataset.uuid ?? mounts.mountOf(this.document)?.mount?.uuid;
+    (uuid ? await fromUuid(uuid) : null)?.sheet?.render(true);
+  }
+
+  /** A mount's header: put a rider off (the mount's owner or the GM - no Move action). */
+  static async #onMountRiderOff(event, target) {
+    const rider = await fromUuid(target.dataset.uuid);
+    if (rider) {
+      await mounts.dismount(this.document, rider, { force: true });
+    }
   }
 
   /** The header's Transformer name: its sheet. */

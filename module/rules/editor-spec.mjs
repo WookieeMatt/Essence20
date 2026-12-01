@@ -174,6 +174,11 @@ export const RULE_FORMS = {
     { path: 'reinforced', kind: 'checkbox', label: 'HardpointsReinforced' },
     { path: 'items', kind: 'tags', label: 'WhichItems', showIf: rule => !!rule.reinforced },
   ],
+  LevelPick: [
+    { path: 'kind', kind: 'select', label: 'LevelPickKind', options: [['generalPerk', 'LevelPickGeneralPerk'], ['gridPower', 'LevelPickGridPower']] },
+    { path: 'levels', kind: 'strings', label: 'LevelPickLevels', hint: 'LevelPickLevelsHint' },
+    { path: 'count', kind: 'formula', label: 'LevelPickCount' },
+  ],
   AttackCount: [
     { path: 'count', kind: 'formula', label: 'AttacksTotal' },
     { path: 'additional', kind: 'formula', label: 'AttacksAdditional' },
@@ -276,7 +281,8 @@ export const RULE_FORMS = {
   ],
   Trigger: [
     // A getter: plug-ins (rules/ext/) add events after this file loads.
-    { path: 'event', kind: 'select', label: 'EventLabel', get options() {
+    // sort: shown A-Z by label (editor-render.mjs).
+    { path: 'event', kind: 'select', label: 'EventLabel', sort: true, get options() {
       return TRIGGER_EVENTS.map(event => [event, `Event.${event}`]);
     } },
     { path: 'outcome', kind: 'select', label: 'OutcomeLabel', options: ['any', 'success', 'failure', 'double', 'crit', 'fumble', 'x2', 'anyFailed', 'allFailed', 'fumbled', 'plainSuccess', 'plainFailure', 'anySucceeded', 'notDouble'].map(o => [o, `Outcome.${o}`]), showIf: rule => ['afterRoll', 'hit', 'targeted'].includes(rule.event) },
@@ -289,7 +295,7 @@ export const RULE_FORMS = {
   ],
 };
 
-const TO = { path: 'to', kind: 'select', label: 'Recipient', options: [['self', 'ToSelf'], ['target', 'ToTarget'], ['targets', 'ToTargets'], ['targetOrSelf', 'ToTargetOrSelf'],
+export const TO = { path: 'to', kind: 'select', label: 'Recipient', options: [['self', 'ToSelf'], ['target', 'ToTarget'], ['targets', 'ToTargets'], ['targetOrSelf', 'ToTargetOrSelf'],
   ['party', 'ToParty'], ['party+others', 'ToPartyOthers'], ['team', 'ToTeam'], ['team+others', 'ToTeamOthers'], ['partyActor', 'ToPartyActor']] };
 
 // Which Essence an Essence step works on (blank on healEssence: the most-damaged first).
@@ -496,8 +502,8 @@ export const TAG_FAMILIES = [
   ['item', ['equipped', 'type:', 'trait:', 'element:', 'source:', 'id:', 'availability<=standard', 'data:', 'name~', 'isHost', 'onHost', 'own']],
   ['weapon', ['trait:', 'data:', 'name~']],
   ['rule', ['data:', 'banked', 'altMode']],
-  ['self', ['morphed', 'transformed', 'canTransform', 'status:', 'toggle:', 'level>=', 'hp<half', 'type:', 'hasItem:', 'tag:', 'marked:', 'data:', 'recklessAbandon', 'skill:', 'essence:', 'size>=', 'has:', 'count:', 'trained:', 'wearing:', 'wearing>=', 'specializedIn:', 'sizeDiff>=1', 'levelDiff>=1', 'notActed']],
-  ['target', ['status:', 'tag:', 'type:', 'hasItem:', 'level>=', 'hp<half', 'marked:', 'within:30', 'sizeDiff>=1', 'specializedIn:', 'levelDiff>=1', 'notActed']],
+  ['self', ['morphed', 'transformed', 'canTransform', 'movement:aerial', 'status:', 'toggle:', 'level>=', 'hp<half', 'type:', 'hasItem:', 'tag:', 'marked:', 'data:', 'recklessAbandon', 'skill:', 'essence:', 'size>=', 'has:', 'count:', 'trained:', 'wearing:', 'wearing>=', 'specializedIn:', 'sizeDiff>=1', 'levelDiff>=1', 'notActed', 'mounted', 'ridden']],
+  ['target', ['status:', 'tag:', 'type:', 'hasItem:', 'level>=', 'hp<half', 'marked:', 'within:30', 'sizeDiff>=1', 'specializedIn:', 'levelDiff>=1', 'notActed', 'mounted', 'ridden']],
   ['combat', ['', 'round:', 'first', 'aheadOfTarget', 'highestInitiative']],
   ['vehicle', ['crew', 'driving', 'moves:aerial', 'moves:ground', 'moves:swim', 'type:zord', 'type:vehicle']],
   ['ally', ['within:5', 'within:10', 'within:30']],
