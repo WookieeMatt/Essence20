@@ -1,0 +1,44 @@
+{
+  "folder": "7UBmNxTNpscw5Jdv",
+  "name": "Savior of Cybertron",
+  "type": "perk",
+  "_id": "u49qY1WGQ8oJ4OOW",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Savior of Cybertron","steps":[{"do":"pickAlly","includeSelf":true},{"do":"chat","text":"{target}'s next Social Skill Test succeeds automatically."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Sentinel Prime's Summon card, for 2 Allegiance Points. Left to the table: the next Social test succeeds.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 47
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!u49qY1WGQ8oJ4OOW"
+}

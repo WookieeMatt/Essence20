@@ -4704,6 +4704,14 @@ select.e20-select-searchable optgroup[hidden] {
   white-space: nowrap;
 }
 
+.essence20 .e20-contacts-header {
+  justify-content: flex-end;
+}
+.essence20 .e20-contacts-header .e20-add-book-contact {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
 .essence20 .party-roster-list {
   padding: 6px;
 }

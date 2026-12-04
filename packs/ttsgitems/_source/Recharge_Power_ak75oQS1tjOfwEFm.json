@@ -1,0 +1,44 @@
+{
+  "folder": "tAdeLkNU0P7DvFSv",
+  "name": "Recharge Power",
+  "type": "perk",
+  "_id": "ak75oQS1tjOfwEFm",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Recharge Power","steps":[{"do":"spend","resource":{"allegiance":true},"amount":{"min":0,"max":2},"prompt":"Spend how many more Allegiance Points (0-2)?"},{"do":"setVar","key":"n","value":"1 + @var.spent"},{"do":"forEach","to":"allies+self:9999","steps":[{"do":"updateActor","to":"target","set":{"system.powers.personal.value":"min(@target.system.powers.personal.max, @target.system.powers.personal.value + @var.n)"}}]},{"do":"chat","text":"Each team member regains {var.n} Personal Power."}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Ellarien's Summon card, for 1 Allegiance Point. Costs 1 to 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 28
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ak75oQS1tjOfwEFm"
+}

@@ -35,6 +35,9 @@ const {
   perkChoiceReportText, planActorPerkChoices, planPerkCopyFold, resetMigrationCaches, unbakePerkChoice,
 } = migration;
 
+// Perk choice P4: the old picker fields are deleted from a copy (a ForcedDeletion), not reset to their defaults.
+const FIELD_DELETED = expect.any(Object);
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BASELINE = JSON.parse(readFileSync(join(ROOT, 'test-data', 'perk-choice-p2-baseline.json'), 'utf8'));
 const E20 = global.CONFIG.E20;
@@ -167,7 +170,7 @@ describe('the 116 conversions', () => {
     expect(PICKERS.length).toBe(116);
     for (const { id, old, doc } of PICKERS) {
       const rules = doc.system.rules;
-      expect([doc.name, doc.system.hasChoice, perkChoiceProblems(doc)]).toEqual([doc.name, false, []]);
+      expect([doc.name, doc.system.hasChoice, perkChoiceProblems(doc)]).toEqual([doc.name, undefined, []]);
       expect([doc.name, hasRulesPick(doc)]).toEqual([doc.name, true]);
       if (familyOf(old.system.choiceType) == 'D') {
         const step = rules[0].steps[0];
@@ -572,14 +575,6 @@ describe('the old picker never also asks for a converted item', () => {
     await onPerkDelete(actor, perk);
     expect(actor.update).not.toHaveBeenCalled();
   });
-
-  test('Augmented (Hang-Up): its old prompt is skipped once it asks through a ChoiceSet', async () => {
-    const { applyHangUpChoice } = await import('../mechanics/characters/hang-up-choice.mjs');
-    const hangUp = copyOf(PACK.get('k76uXWWDpe0yKEcu'), { system: { hasChoice: true, choiceType: 'damageType' } });
-    global.foundry.applications = { api: { DialogV2: { wait: jest.fn() } } };
-    await applyHangUpChoice(hangUp);
-    expect(global.foundry.applications.api.DialogV2.wait).not.toHaveBeenCalled();
-  });
 });
 
 describe('pickSubPerk required (user ruling 2026-10-07)', () => {
@@ -623,11 +618,11 @@ describe('migration M1: the old pick copied into the rules choice', () => {
   const style = PACK.get('2LtDCHxgg9bMvWQK');
   const research = PACK.get('JE59xgHb7NxEV9AZ');
 
-  test('value-matched into an empty slot; hasChoice back to its default; system.choice kept as the backup', async () => {
+  test('value-matched into an empty slot; hasChoice deleted (P4: no longer a field); system.choice kept as the backup', async () => {
     const item = copyOf(style, { choice: 'akimbo', system: { hasChoice: true, choiceType: 'fightingStyle' } });
     const report = perkChoiceReport();
     const update = await migratePerkChoiceItem(item, makeActor([item]), { report });
-    expect(update).toEqual({ 'flags.essence20.rules.choices.style': 'akimbo', 'system.hasChoice': false, 'flags.essence20.choiceMigration.copied': true });
+    expect(update).toEqual({ 'flags.essence20.rules.choices.style': 'akimbo', 'system.hasChoice': FIELD_DELETED, 'flags.essence20.choiceMigration.copied': true });
     expect(report.copied).toHaveLength(1);
   });
 
@@ -678,7 +673,7 @@ describe('migration M1: the old pick copied into the rules choice', () => {
     const actor = makeActor([grid, childA, childB]);
     expect(await migratePerkChoiceItem(grid, actor)).toEqual({
       'flags.essence20.rules.choices.perks': ['Compendium.essence20.pr_crb.Item.childAaaaaaaaaaa', 'Compendium.essence20.pr_crb.Item.childBbbbbbbbbbb'],
-      'system.hasChoice': false, 'flags.essence20.choiceMigration.copied': true,
+      'system.hasChoice': FIELD_DELETED, 'flags.essence20.choiceMigration.copied': true,
     });
   });
 
@@ -740,7 +735,7 @@ describe('migration M2: what the old picker baked into the actor comes off once'
     actor.system.movement.ground.bonus = 10;
     await migrateActorPerkChoices(actor);
     expect(actor.system.movement.ground.bonus).toBe(0);
-    expect(fast.system.value).toBe(0);
+    expect(fast.system.value).toEqual(FIELD_DELETED);
     expect(fast.flags.essence20.rules.choices.movement).toBe('ground');
     await migrateActorPerkChoices(actor);
     expect(actor.system.movement.ground.bonus).toBe(0);
@@ -850,7 +845,7 @@ describe('migrateActorData: M1 / M2 in the actor\'s own update (the fold left to
     const update = await migration.migrateActorData(source);
     expect(update['system.senses.sight.acute']).toBe(false);
     expect(update.items.find(item => item._id == sense.id)).toMatchObject({
-      'flags.essence20.rules.choices.sense': 'sight', 'flags.essence20.choiceMigration.unbaked': true, 'system.hasChoice': false,
+      'flags.essence20.rules.choices.sense': 'sight', 'flags.essence20.choiceMigration.unbaked': true, 'system.hasChoice': FIELD_DELETED,
     });
   });
 });

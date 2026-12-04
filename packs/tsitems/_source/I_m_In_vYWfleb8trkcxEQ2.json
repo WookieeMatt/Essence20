@@ -1,0 +1,44 @@
+{
+  "folder": "lh5hyFFSmfaoFgqC",
+  "name": "I'm In",
+  "type": "perk",
+  "_id": "vYWfleb8trkcxEQ2",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"I'm In","steps":[{"do":"chat","text":"Blackarachnia hacks the locks on a computer or electrical item."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Blackarachnia's Summon card, for 2 Allegiance Points. Left to the table: unlocking a computer or electrical item.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 104
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!vYWfleb8trkcxEQ2"
+}

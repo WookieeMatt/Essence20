@@ -1,0 +1,44 @@
+{
+  "folder": "FDKut3yPz75GULsa",
+  "name": "Start a Riot",
+  "type": "perk",
+  "_id": "kchDelyWBAe27m83",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Start a Riot","steps":[{"do":"chat","text":"The Terrorcons wreck an object up to 15 ft x 15 ft."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Terrorcons Team Contact's Summon card, for 2 Allegiance Points. Left to the table: destroying one object up to 15 ft x 15 ft.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 81
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kchDelyWBAe27m83"
+}

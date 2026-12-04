@@ -1,0 +1,22 @@
+{
+  "name": "Contacts",
+  "sorting": "a",
+  "folder": null,
+  "type": "Item",
+  "_id": "YFN607mC26TgD3wh",
+  "sort": 0,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!YFN607mC26TgD3wh"
+}

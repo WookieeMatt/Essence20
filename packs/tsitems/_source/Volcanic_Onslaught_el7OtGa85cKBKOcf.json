@@ -1,0 +1,45 @@
+{
+  "folder": "09CXiEcPFGuKroAY",
+  "name": "Volcanic Onslaught",
+  "type": "perk",
+  "_id": "el7OtGa85cKBKOcf",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Volcanic Onslaught","steps":[{"do":"target","max":2,"beforeCost":true},{"do":"damage","to":"targets","amount":2,"damageType":"fire"},{"do":"mark","to":"holder","key":"volcanicOnslaught","until":"scene"}]},
+      {"type":"Use","label":"Another burst","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":2,"damageType":"fire"}],"when":["self:marked:volcanicOnslaught"],"cost":{"allegiance":1}}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Dinobot Team Contact's Summon card, for 2 Allegiance Points. In later rounds, 1 more point deals 2 Fire to an enemy (the second button).</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 52
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!el7OtGa85cKBKOcf"
+}

@@ -1,0 +1,44 @@
+{
+  "folder": "rEqRrJgGTYetMS5m",
+  "name": "Forge of Force",
+  "type": "perk",
+  "_id": "y7Rdm76G6nsc1XCQ",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Forge of Force","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","edge":true,"appliesWhen":["essence:strength"],"uses":99,"until":"endOfNextTurn","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Ninjor of the Coinless's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 30
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!y7Rdm76G6nsc1XCQ"
+}

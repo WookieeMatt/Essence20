@@ -270,8 +270,8 @@ export class Essence20ItemSheet extends serializeFormSubmits(HandlebarsApplicati
 
     if (this.document.type == 'perk') {
       context.roles = await _getVersionRoles(itemData);
-      // Perk choice P3: the old picker's inputs are gone; a legacy notice and the sub-Perk list (rules/perk-choice-details.mjs).
-      context.perkChoice = perkChoiceDetails(itemData, CONFIG.E20.perkChoiceTypes);
+      // Whether the Details tab shows the sub-Perk choice list (rules/perk-choice-details.mjs).
+      context.perkChoice = perkChoiceDetails(itemData);
     }
 
     // An Element weapon's element is chosen on its sheet (GI Joe CRB p.207) - any weapon whose own

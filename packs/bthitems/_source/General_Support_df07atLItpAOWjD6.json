@@ -1,0 +1,45 @@
+{
+  "folder": "saCmIzb6FTRKeFvH",
+  "name": "General Support",
+  "type": "perk",
+  "_id": "df07atLItpAOWjD6",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Edge on a Smarts test","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","edge":true,"appliesWhen":["essence:smarts"]}]},
+      {"type":"Use","label":"A limited kit for a scene","steps":[{"do":"chat","text":"For this scene, Alpha 5 acts as a limited kit for one Smarts or Social Skill."}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Alpha 5's Summon card, for 2 Allegiance Points. The limited kit choice is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 20
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!df07atLItpAOWjD6"
+}

@@ -1,0 +1,44 @@
+{
+  "folder": "lh5hyFFSmfaoFgqC",
+  "name": "What a Tangled Web We Weave",
+  "type": "perk",
+  "_id": "Pr1YQS2SYGlEebcR",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"What a Tangled Web We Weave","steps":[{"do":"target","beforeCost":true},{"do":"bank","to":"targets","downshift":1,"appliesWhen":["not:roll:initiative"]}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Blackarachnia's Summon card, for 3 Allegiance Points. Target everyone in the 15 ft x 15 ft web; the Rough Terrain is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 104
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Pr1YQS2SYGlEebcR"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Monsterbot Team Contact",
+  "sorting": "a",
+  "folder": "GtSQUVdSr5bI0dCk",
+  "type": "Item",
+  "_id": "6RCnmnVkFjom4gKf",
+  "sort": 0,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!6RCnmnVkFjom4gKf"
+}

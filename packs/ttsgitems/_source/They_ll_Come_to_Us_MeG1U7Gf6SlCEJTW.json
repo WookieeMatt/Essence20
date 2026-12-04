@@ -1,0 +1,44 @@
+{
+  "folder": "noCot3AGv5JonbzL",
+  "name": "They'll Come to Us",
+  "type": "perk",
+  "_id": "MeG1U7Gf6SlCEJTW",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"They'll Come to Us","steps":[{"do":"pickAlly","includeSelf":true,"max":2},{"do":"chat","text":"Until the end of the next round, attacks against {target} and their partner suffer a Snag."}],"limit":{"per":"scene","max":1}}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Zordon Returned's Summon card, for 1 Allegiance Point. Left to the table: attacks against the two chosen Rangers suffer a Snag until the end of the next round.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 76
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!MeG1U7Gf6SlCEJTW"
+}

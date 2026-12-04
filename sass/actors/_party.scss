@@ -16,6 +16,16 @@
   white-space: nowrap;
 }
 
+// Contacts tab: the "Add a book Contact" link, right-aligned above the list.
+.essence20 .e20-contacts-header {
+  justify-content: flex-end;
+
+  .e20-add-book-contact {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
+
 .essence20 .party-roster-list {
   padding: 6px;
 }

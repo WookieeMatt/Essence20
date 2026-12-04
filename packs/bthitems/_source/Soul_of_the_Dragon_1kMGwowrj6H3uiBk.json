@@ -1,0 +1,45 @@
+{
+  "folder": "KXSUe0GLaHvY8DyN",
+  "name": "Soul of the Dragon",
+  "type": "perk",
+  "_id": "1kMGwowrj6H3uiBk",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Fighting spirit","steps":[{"do":"target","beforeCost":true},{"do":"damage","to":"targets","amount":3,"damageType":"blunt"}],"limit":{"per":"mission","max":1}},
+      {"type":"Use","label":"A Spectrum Role Perk","steps":[{"do":"chat","text":"Tommy uses one Perk from the Green, Red, Black or White Spectrum Roles."}],"limit":{"per":"mission","max":1}}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Professor Tommy Oliver's Summon card, for 3 Allegiance Points. Target the enemies in the 20 ft area. \"3 Blunt and Energy\" is dealt as 3 Blunt; the Spectrum Role Perk option is left to the table. Once a story (counted per mission).</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 58
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1kMGwowrj6H3uiBk"
+}

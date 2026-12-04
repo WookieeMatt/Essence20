@@ -149,6 +149,7 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
       mountRiderOff: this.#onMountRiderOff,
       zordAutoFeatures: this.#onZordAutoFeatures,
       summonContact: this.#onSummonContact,
+      addBookContact: this.#onAddBookContact,
       systemActorOpen: this.#onSystemActorOpen,
       systemActorsDelete: this.#onSystemActorsDelete,
       toggleAccordion: this.#toggleAccordion,
@@ -996,14 +997,6 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
       case 'role':
         roles.push(i);
         break;
-      // 'specialization' Items no longer power the sheet - see essence20-specialization-redesign
-      // and migration.mjs's "Migrate Specializations" block, which moves each one into
-      // system.skills.<skill>.specializations and deletes the Item. This case is left registered
-      // (falls through to being ignored) only because the Release N migration hasn't necessarily
-      // run yet for every actor the instant this ships - do not remove until Release N+1, per the
-      // memory's two-release sequencing constraint.
-      case 'specialization':
-        break;
       case 'trait':
         traits.push(i);
         break;
@@ -1371,6 +1364,12 @@ export class Essence20BaseActorSheet extends serializeFormSubmits(HandlebarsAppl
   static async #onZordGrowth() {
     const { offerZordGrowth } = await import("../mechanics/vehicles/zord-growth.mjs");
     await offerZordGrowth(this.document);
+  }
+
+  /** Add one of the books' named Contacts, with its Contact Perks - mechanics/companions/contacts.mjs. */
+  static async #onAddBookContact() {
+    const { addBookContact } = await import("../mechanics/companions/contacts.mjs");
+    await addBookContact(this.document);
   }
 
   /** Summon a Contact from the Contacts tab - mechanics/companions/contacts.mjs. */

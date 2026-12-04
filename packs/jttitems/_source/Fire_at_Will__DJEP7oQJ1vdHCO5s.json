@@ -1,0 +1,45 @@
+{
+  "folder": "jpNYOeHEjspX3uXW",
+  "name": "Fire at Will!",
+  "type": "perk",
+  "_id": "DJEP7oQJ1vdHCO5s",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Every enemy: 1 Energy","steps":[{"do":"damage","to":"enemies:9999","amount":1,"damageType":"element"}]},
+      {"type":"Use","label":"One enemy: 3 Energy","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":3,"damageType":"element"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Silver Guardians's Summon card, for 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 60
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DJEP7oQJ1vdHCO5s"
+}

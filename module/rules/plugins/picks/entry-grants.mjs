@@ -111,8 +111,9 @@ registerStep('grantPerk', async (step, ctx) => {
       await made.setFlag?.('essence20', 'grantedBy', ctx.item?.id ?? null);
     }
 
-    // runPicker (round 15, systems): a newly granted Perk's own drop-time picker opens (setPerkValues - its hasChoice
-    // pick), as if it had been dropped on the sheet (Metamorphosis's Metamorphosed Changeling benefits).
+    // runPicker (round 15, systems): a newly granted Perk goes through its drop-time set-up (setPerkValues - equipment,
+    // Spectrum Shift...), as if it had been dropped on the sheet (Metamorphosis's Metamorphosed Changeling benefits). Its
+    // own picks are rules, asked when it was created.
     if (made && step.runPicker && !had) {
       await setPerkValues(actor, made, null, null, uuid);
     }

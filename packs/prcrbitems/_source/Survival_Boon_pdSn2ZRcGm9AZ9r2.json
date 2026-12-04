@@ -21,8 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 3,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "c726": {
         "uuid": "Compendium.essence20.pr_crb.Item.hdXKnjXixDqDLKUN",

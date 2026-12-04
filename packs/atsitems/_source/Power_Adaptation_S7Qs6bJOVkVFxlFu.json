@@ -30,9 +30,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 2,
-    "type": "role",
-    "hasChoice": false,
-    "choiceType": "none"
+    "type": "role"
   },
   "effects": [],
   "sort": 162500,

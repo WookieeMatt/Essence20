@@ -23,9 +23,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 1,
-    "type": "general",
-    "hasChoice": false,
-    "choiceType": "none"
+    "type": "general"
   },
   "effects": [
     {

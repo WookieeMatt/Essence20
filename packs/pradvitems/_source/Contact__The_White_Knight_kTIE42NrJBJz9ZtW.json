@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["self:level>=4","ask:Performed a heroic act"]},
     "automation": {
-      "status": "manual",
-      "notes": "<p>Left to the table: summoning the White Knight, spending its Allegiance Points and resolving what it does each round.</p>"
+      "status": "full",
+      "notes": "<p>Use button: creates the White Knight as a Contact with 3 Allegiance Points and its four Contact Perks from A Jump Through Time. Each Perk's card button applies its effect (Away, Darkness! is left to the table).</p>"
     },
     "originalId": "",
     "description": "",

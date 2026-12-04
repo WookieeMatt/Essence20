@@ -19,8 +19,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "origin",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "1002": {
         "uuid": "Compendium.essence20.mlp_crb.Item.xhNYPiLSmYWov9CG",

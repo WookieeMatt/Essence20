@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["ask:Max Allegiance Points 5+"]},
     "automation": {
-      "status": "manual",
-      "notes": "<p>Left to the table: this describes the Protectobots as a Contact. Set the team up as a Contact NPC with its Allegiance Points and Contact Perks; the GM resolves what those perks and the team's Hang-Up do.</p>"
+      "status": "full",
+      "notes": "<p>Contact: Combiner Team's Use button builds the Protectobots as a Contact with their four Contact Perks (in this pack's Contacts folder). This item only marks which team a character is tied to. The team's Hang-Up is left to the GM.</p>"
     },
     "originalId": "",
     "description": "",

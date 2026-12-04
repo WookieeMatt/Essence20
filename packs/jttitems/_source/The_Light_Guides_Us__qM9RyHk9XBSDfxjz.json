@@ -1,0 +1,44 @@
+{
+  "folder": "ibpfyKo2DeUeBXOD",
+  "name": "The Light Guides Us!",
+  "type": "perk",
+  "_id": "qM9RyHk9XBSDfxjz",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"The Light Guides Us!","steps":[{"do":"choose","beforeCost":true,"prompt":"Remove which Condition?","options":[{"label":"Blinded","steps":[{"do":"removeCondition","condition":"blinded","to":"allies+self:60"}]},{"label":"Deafened","steps":[{"do":"removeCondition","condition":"deafened","to":"allies+self:60"}]},{"label":"Frightened","steps":[{"do":"removeCondition","condition":"frightened","to":"allies+self:60"}]},{"label":"Grappled","steps":[{"do":"removeCondition","condition":"grappled","to":"allies+self:60"}]},{"label":"Immobilized","steps":[{"do":"removeCondition","condition":"immobilized","to":"allies+self:60"}]},{"label":"Impaired","steps":[{"do":"removeCondition","condition":"impaired","to":"allies+self:60"}]},{"label":"Poisoned","steps":[{"do":"removeCondition","condition":"poisoned","to":"allies+self:60"}]},{"label":"Prone","steps":[{"do":"removeCondition","condition":"prone","to":"allies+self:60"}]},{"label":"Restrained","steps":[{"do":"removeCondition","condition":"restrained","to":"allies+self:60"}]},{"label":"Stunned","steps":[{"do":"removeCondition","condition":"stunned","to":"allies+self:60"}]}]}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from The White Knight's Summon card, for 2 Allegiance Points. Clears the chosen Condition from friendly tokens within 60 ft of the caller.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!qM9RyHk9XBSDfxjz"
+}

@@ -11,7 +11,7 @@ import { hostOf, rebuildIndex, ruleId, ruleLabel, rulesOf, rulesOfType } from ".
 import { contextFor, evaluate, interpolate, isStatic } from "./predicate.mjs";
 import { canAfford, readResource } from "./steps.mjs";
 import { linkedEntries } from "./links.mjs";
-import { choiceValue, chosenList, chosenOf, firstChosen } from "./choice-read.mjs";
+import { choiceValue, chosenList, chosenOf, firstChosen, legacyPickerOf } from "./choice-read.mjs";
 // rule:choiceHas / item:choiceHas - the tags every converted Perk pick is read by (Perk choice P2) - with the adapter, so
 // anything reading rules has them whether or not the plug-in set is loaded.
 import "./plugins/tags/rule-choice-has.mjs";
@@ -1520,9 +1520,9 @@ export function ruleRerollGrants(actor) {
       settings.values = top > 0 ? Array.from({ length: top }, (_, i) => i + 1) : [1];
     }
 
-    // A Perk whose Skill is picked when it's taken (choiceType skills: Expertise, Trade Experience, Aptitude
-    // Augmenter) and whose rule names no Skills covers only the picked one(s) (rules/choice-read.mjs; a list pick, all of them).
-    const picked = item.system?.choiceType == 'skills' ? chosenList(item) : [];
+    // An old copy whose Skill was picked by the old picker (choiceType skills - kept in flags since Perk choice P4:
+    // rules/choice-read.mjs#legacyPickerOf) and whose rule names no Skills covers only the picked one(s).
+    const picked = legacyPickerOf(item).choiceType == 'skills' ? chosenList(item) : [];
     if (!settings.skills?.length && !settings.scopeToOriginSkill && picked.length) {
       settings.skills = picked;
     }

@@ -21,8 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "influence",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "gestaltCombiner": {
         "uuid": "Compendium.essence20.enigma_of_combination.Item.a4BfJxhUC7hAhgdZ",

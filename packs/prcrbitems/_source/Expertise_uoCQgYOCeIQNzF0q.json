@@ -18,8 +18,6 @@
       "book": "Power Rangers Core Rulebook",
       "page": 95
     },
-    "hasChoice": false,
-    "choiceType": "none",
     "prerequisite": "",
     "selectionLimit": 3,
     "type": "general"

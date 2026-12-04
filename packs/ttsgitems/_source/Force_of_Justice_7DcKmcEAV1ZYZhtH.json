@@ -1,0 +1,44 @@
+{
+  "folder": "noCot3AGv5JonbzL",
+  "name": "Force of Justice",
+  "type": "perk",
+  "_id": "7DcKmcEAV1ZYZhtH",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Force of Justice","steps":[{"do":"damage","to":"enemies:9999","amount":1,"damageType":"electric"},{"do":"applyCondition","to":"enemies:9999","condition":"stunned","until":"endOfNextTurn","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Zordon Returned's Summon card, for 3 Allegiance Points. Eltarian enemies take 2 instead: add the extra point by hand. \"Incapacitated\" is applied as Stunned.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 76
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!7DcKmcEAV1ZYZhtH"
+}

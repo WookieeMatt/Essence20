@@ -1,0 +1,44 @@
+{
+  "folder": "PG17SvqZfAxW3BMs",
+  "name": "Protect the Rangers",
+  "type": "perk",
+  "_id": "hJpVmMfdGRXdUVlZ",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Protect the Rangers","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","defense":"toughness","defenseBonus":2,"persist":true,"until":"rounds:2","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Bulk (Coinless Campaign)'s Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 153
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hJpVmMfdGRXdUVlZ"
+}

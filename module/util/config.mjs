@@ -993,7 +993,6 @@ E20.characterTypes = {
   power: "E20.Power",
   role: "E20.Role",
   rolePoints: "E20.RolePoints",
-  specialization: "E20.Specialization",
   spell: "E20.Spell",
 };
 
@@ -1601,22 +1600,6 @@ E20.energonTypes = {
   synthEn: "E20.EnergonSynthEn",
 };
 preLocalize("energonTypes");
-
-E20.perkChoiceTypes = {
-  none: "E20.PerkChoiceNone",
-  environments: "E20.PerkChoiceEnvironments",
-  field: "E20.PerkChoiceField",
-  fightingStyle: "E20.PerkChoiceFightingStyle",
-  movement: "E20.PerkChoiceMovement",
-  perks: "E20.PerkChoicePerks",
-  senses: "E20.PerkChoiceSenses",
-  // MLP/PR CRB "Expertise", PR CRB "Aptitude Augmenter" (Grid Tech I) - "Choose a Skill... for
-  // this Perk to apply to", takeable multiple times, each time for a different skill. Drives
-  // system.reroll.skills (module/data/reroll-schema.mjs) on the granted Perk instance - see
-  // sheet-handlers/perk-handler.mjs#onPerkDrop.
-  skills: "E20.PerkChoiceSkills",
-};
-preLocalize("perkChoiceTypes");
 
 // GI Joe CRB p.104 - the 3 skills Technician/Expert Focus's Field Perk can be chosen from
 // (a Culture, Science or Technology Specialization picked as the character's Field - see

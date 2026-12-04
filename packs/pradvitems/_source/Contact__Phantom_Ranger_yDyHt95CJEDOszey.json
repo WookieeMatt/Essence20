@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["self:data:system.powers.personal.max>=5"]},
     "automation": {
-      "status": "manual",
-      "notes": "<p>Left to the table: summoning the Phantom Ranger, spending its Allegiance Points and resolving what it does each round.</p>"
+      "status": "full",
+      "notes": "<p>Use button: creates the Phantom Ranger as a Contact with 3 Allegiance Points and its three Contact Perks from Across the Stars; summoning it costs a Story Point and a Standard action. Each Perk's card button applies its effect.</p>"
     },
     "originalId": "",
     "description": "",

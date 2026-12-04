@@ -152,10 +152,7 @@
         "name": "Unseen Hand",
         "type": "power"
       }
-    },
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1
+    }
   },
   "effects": [
     {

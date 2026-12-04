@@ -1,0 +1,44 @@
+{
+  "folder": "ibpfyKo2DeUeBXOD",
+  "name": "Away, Darkness!",
+  "type": "perk",
+  "_id": "roaXOR5kIGgm0z2r",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Away, Darkness!","steps":[{"do":"chat","text":"Until the end of their following turn, every friendly character may make their attacks deal Energy damage."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from The White Knight's Summon card, for 1 Allegiance Point. Left to the table: friendly attacks may deal Energy damage on their following turn.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!roaXOR5kIGgm0z2r"
+}

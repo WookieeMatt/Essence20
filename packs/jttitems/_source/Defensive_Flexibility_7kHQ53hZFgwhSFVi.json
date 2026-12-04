@@ -32,10 +32,7 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "canActivate": false,
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1
+    "canActivate": false
   },
   "effects": [],
   "sort": 200004,

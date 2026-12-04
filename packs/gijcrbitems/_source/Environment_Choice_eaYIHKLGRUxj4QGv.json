@@ -28,16 +28,11 @@
       "type": "area"
     },
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
     "isRoleVariant": false,
-    "hasChoice": false,
     "hasMorphedToughnessBonus": false,
-    "numChoices": 2,
     "prerequisite": "",
     "selectionLimit": 2,
     "type": "role",
-    "value": 0,
     "version": "powerRangers"
   },
   "effects": [],

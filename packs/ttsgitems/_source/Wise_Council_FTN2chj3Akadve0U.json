@@ -1,0 +1,44 @@
+{
+  "folder": "SBEuIcmCM0FHnue9",
+  "name": "Wise Council",
+  "type": "perk",
+  "_id": "FTN2chj3Akadve0U",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Wise Council","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","upshift":2,"appliesWhen":["not:roll:initiative"]}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Arkon, Sword of Circina's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 113
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!FTN2chj3Akadve0U"
+}

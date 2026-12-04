@@ -1,0 +1,45 @@
+{
+  "folder": "09CXiEcPFGuKroAY",
+  "name": "Topple",
+  "type": "perk",
+  "_id": "AEK2v6EuYBf4SW6B",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"One enemy, Gigantic or smaller","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"require","beforeCost":true,"check":["target:size<=gigantic"],"message":"Only an enemy of Gigantic size or smaller (or use the 2-point version)."},{"do":"applyCondition","to":"target","condition":"prone"}]},
+      {"type":"Use","label":"Up to three enemies, any size","steps":[{"do":"target","max":3,"beforeCost":true},{"do":"applyCondition","to":"targets","condition":"prone"}],"cost":{"allegiance":2}}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Dinobot Team Contact's Summon card, for 1 Allegiance Point. The second button is the extra-point version: up to three enemies of any size.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 52
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!AEK2v6EuYBf4SW6B"
+}

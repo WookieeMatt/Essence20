@@ -21,8 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 7,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "d315": {
         "uuid": "Compendium.essence20.gi_joe_crb.Item.ht26M90320SgdhMK",

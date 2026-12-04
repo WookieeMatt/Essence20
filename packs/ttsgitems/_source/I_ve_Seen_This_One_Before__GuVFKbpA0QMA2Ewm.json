@@ -1,0 +1,44 @@
+{
+  "folder": "Cmof6FDMobIY0wry",
+  "name": "I've Seen This One Before!",
+  "type": "perk",
+  "_id": "GuVFKbpA0QMA2Ewm",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"I've Seen This One Before!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"chat","text":"Bulk and Skull reveal {target}'s most dangerous attack and a Hang-Up."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Bulk &amp; Skull, Ranger Stationeers's Summon card, for 1 Allegiance Point. Left to the GM: revealing one Threat's most dangerous attack and a Hang-Up.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 74
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!GuVFKbpA0QMA2Ewm"
+}

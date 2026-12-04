@@ -56,17 +56,6 @@
     {{/inline}}
     {{/"systems/essence20/templates/item/parts/sheet-field.hbs"}}
 
-    {{!-- Perk choice P3: the old picker's inputs (hasChoice, choiceType, numChoices, choiceEssence, value) are gone - the
-         pick is a rule now and shows on the Rules tab with "change". An item still on the old picker gets a read-only notice. --}}
-    {{#if perkChoice.legacyChoice}}
-      {{#> "systems/essence20/templates/item/parts/sheet-field.hbs" label='E20.PerkLegacyChoice'}}
-      {{#*inline "item-field-inputs"}}
-      <span class="e20-legacy-choice">{{@root.perkChoice.legacyChoice.typeLabel}} = {{#if @root.perkChoice.legacyChoice.value}}{{@root.perkChoice.legacyChoice.value}}{{else}}-{{/if}}
-        ({{#if @root.perkChoice.legacyChoice.converted}}{{localize 'E20.PerkLegacyChoiceRepick'}}{{else}}{{localize 'E20.PerkLegacyChoiceConvert'}}{{/if}})</span>
-      {{/inline}}
-      {{/"systems/essence20/templates/item/parts/sheet-field.hbs"}}
-    {{/if}}
-
     {{#if system.advances.canAdvance}}
       {{!-- Advance Base Value --}}
       {{#> "systems/essence20/templates/item/parts/sheet-field.hbs" label='E20.PerkAdvanceBaseValue'}}

@@ -1,0 +1,45 @@
+{
+  "folder": "09CXiEcPFGuKroAY",
+  "name": "Tooth and Claw",
+  "type": "perk",
+  "_id": "IJp9SxGwCYybj0Xz",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"One enemy: 2 Blunt","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":2,"damageType":"blunt"}]},
+      {"type":"Use","label":"One enemy: 2 Sharp","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":2,"damageType":"sharp"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Dinobot Team Contact's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 52
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!IJp9SxGwCYybj0Xz"
+}

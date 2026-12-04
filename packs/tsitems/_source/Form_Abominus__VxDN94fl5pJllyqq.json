@@ -1,0 +1,45 @@
+{
+  "folder": "FDKut3yPz75GULsa",
+  "name": "Form Abominus!",
+  "type": "perk",
+  "_id": "VxDN94fl5pJllyqq",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Form Abominus!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":5,"damageType":"laser"},{"do":"mark","to":"holder","key":"abominus","until":"scene"}]},
+      {"type":"Use","label":"Abominus attacks again","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":5,"damageType":"laser"}],"when":["self:marked:abominus"],"cost":{"allegiance":2}}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Terrorcons Team Contact's Summon card, for 3 Allegiance Points. Abominus can attack again in a later round for 2 Allegiance Points (a second button on this Perk).</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 81
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!VxDN94fl5pJllyqq"
+}

@@ -661,16 +661,8 @@ function actorTag(actor, ruleItem, rest) {
   }
 
   case 'hasItem': return hasItem(actor, arg);
-  // specializedIn:<skill> - the actor has a Specialization in that Skill (system.skills.<skill>.specializations,
-  // where migration.mjs puts them; a not-yet-migrated Specialization item counts too).
-  case 'specializedIn': {
-    if (Object.values(actor.system?.skills?.[arg]?.specializations ?? {}).some(spec => spec?.name)) {
-      return true;
-    }
-
-    const items = actor.items?.contents ?? (actor.items ? [...actor.items] : []);
-    return items.some(item => item.type == 'specialization' && item.system?.skill == arg);
-  }
+  // specializedIn:<skill> - the actor has a Specialization in that Skill (system.skills.<skill>.specializations).
+  case 'specializedIn': return Object.values(actor.system?.skills?.[arg]?.specializations ?? {}).some(spec => spec?.name);
 
   case 'tag': return creatureTagsOf(actor).has(lower(arg));
   case 'hp<half': {

@@ -1,0 +1,44 @@
+{
+  "folder": "mBCSTzaxX5WQxCUz",
+  "name": "Threatening Shout",
+  "type": "perk",
+  "_id": "xWFgEyM7EcQfu9ke",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Threatening Shout","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","defense":"toughness","defenseBonus":5,"persist":true,"until":"endOfNextRound"},{"do":"chat","text":"Until the end of the next round, every Threat must attack {target}."}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Drakkon, Lord No More's Summon card, for 2 Allegiance Points. The +5 Toughness is banked; making every Threat attack that Ranger is left to the GM.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 74
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xWFgEyM7EcQfu9ke"
+}

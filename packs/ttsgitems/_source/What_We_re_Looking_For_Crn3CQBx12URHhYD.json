@@ -1,0 +1,44 @@
+{
+  "folder": "XztefbF0BW6UmeS4",
+  "name": "What We're Looking For",
+  "type": "perk",
+  "_id": "Crn3CQBx12URHhYD",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"What We're Looking For","steps":[{"do":"pickAlly","includeSelf":true},{"do":"chat","text":"{target}'s next two Smarts Skill Tests this scene succeed automatically."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from XI's Summon card, for 2 Allegiance Points. Left to the table: the next two Smarts tests this scene succeed.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 30
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Crn3CQBx12URHhYD"
+}

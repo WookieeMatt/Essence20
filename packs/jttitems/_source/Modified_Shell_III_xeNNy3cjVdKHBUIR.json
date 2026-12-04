@@ -21,9 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 2,
     "items": {
       "e10f": {
         "uuid": "Compendium.essence20.jump_through_time.Item.nmMTFyzNTa9MDbP2",

@@ -20,9 +20,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 5,
-    "type": "general",
-    "hasChoice": false,
-    "choiceType": "none"
+    "type": "general"
   },
   "effects": [
     {

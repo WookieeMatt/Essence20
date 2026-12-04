@@ -32,8 +32,6 @@
     },
     "items": {},
     "prerequisite": "",
-    "hasChoice": false,
-    "choiceType": "none",
     "selectionLimit": 2,
     "type": "role"
   },

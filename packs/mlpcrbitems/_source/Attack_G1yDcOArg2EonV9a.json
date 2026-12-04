@@ -17,8 +17,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 10,
-    "type": "general",
-    "value": 1
+    "type": "general"
   },
   "effects": [],
   "sort": 0,

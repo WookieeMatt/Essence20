@@ -1,0 +1,44 @@
+{
+  "folder": "3re3jc7qJdBbKMf0",
+  "name": "No One Knows Traps Like Rattrap",
+  "type": "perk",
+  "_id": "iDUZWscGDYYtJRxp",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"No One Knows Traps Like Rattrap","steps":[{"do":"chat","text":"Rattrap traps a 30 ft x 30 ft area."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Maximal Team Contact's Summon card, for 3 Allegiance Points. Left to the table: a 30 ft x 30 ft trapped area (Rough Terrain for enemies; DIF 14 Alertness or 2 Fire).</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 88
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!iDUZWscGDYYtJRxp"
+}

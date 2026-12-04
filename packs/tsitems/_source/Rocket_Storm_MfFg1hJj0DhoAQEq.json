@@ -1,0 +1,45 @@
+{
+  "folder": "3EFr2siKd4VGqzGb",
+  "name": "Rocket Storm",
+  "type": "perk",
+  "_id": "MfFg1hJj0DhoAQEq",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Area: 1 Electromagnetic","steps":[{"do":"target","beforeCost":true},{"do":"damage","to":"targets","amount":1,"damageType":"emp"}]},
+      {"type":"Use","label":"Area: 1 Energy","steps":[{"do":"target","beforeCost":true},{"do":"damage","to":"targets","amount":1,"damageType":"element"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Optimus Primal's Summon card, for 2 Allegiance Points. Target everything in the 30 ft x 30 ft area.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 98
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!MfFg1hJj0DhoAQEq"
+}

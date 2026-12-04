@@ -1,0 +1,22 @@
+{
+  "name": "Anton Mercer",
+  "sorting": "a",
+  "folder": "pX8QwD2jIsRo91ym",
+  "type": "Item",
+  "_id": "s1UZCLCuQyxqtlSE",
+  "sort": 0,
+  "color": null,
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!folders!s1UZCLCuQyxqtlSE"
+}

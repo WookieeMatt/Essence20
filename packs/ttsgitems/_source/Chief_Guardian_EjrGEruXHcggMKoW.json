@@ -43,10 +43,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 1,
-    "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1
+    "type": "role"
   },
   "effects": [],
   "sort": 0,

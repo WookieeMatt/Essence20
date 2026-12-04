@@ -88,7 +88,7 @@ export function retireBondsPlan(source, heading = 'Bonds') {
  * tokens, and one still holding a Bond (an invalid Item) fails that rebuild - after the write itself went through. So
  * the write counts as done when `landed` says the data changed, whatever was thrown.
  */
-async function settle(write, landed) {
+export async function settle(write, landed) {
   try {
     await write();
   } catch (error) {

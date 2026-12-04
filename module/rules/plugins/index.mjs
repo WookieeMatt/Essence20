@@ -331,10 +331,8 @@ import "./combat/crew-incoming.mjs";
 import "./zords/summon-option.mjs";
 // ExplosionStep rule type (a Defeated vehicle's bigger explosion die).
 import "./zords/explosion-step.mjs";
-// ChoiceCount rule type (more picks in a Perk's drop-time picker).
+// ChoiceCount rule type (more picks in a Perk's ChoiceSet / pickSubPerk - @choiceCount).
 import "./picks/choice-count.mjs";
-// UniqueChoice rule type (a Perk's copies each pick a different Skill).
-import "./picks/unique-choice.mjs";
 // reduceTimer step (a Zord summon / Megaform combine timer comes sooner).
 import "./zords/reduce-timer.mjs";
 // Recipient personalVehicle:<key>, tag self:personalVehicle:<key>.

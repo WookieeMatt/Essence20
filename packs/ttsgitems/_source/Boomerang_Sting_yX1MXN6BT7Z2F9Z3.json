@@ -1,0 +1,44 @@
+{
+  "folder": "qwSa02xQGSIotLWm",
+  "name": "Boomerang Sting",
+  "type": "perk",
+  "_id": "yX1MXN6BT7Z2F9Z3",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Boomerang Sting","steps":[{"do":"target","max":2,"beforeCost":true},{"do":"damage","to":"targets","amount":2,"damageType":"sharp"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Commander Scorpina's Summon card, for 2 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 27
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!yX1MXN6BT7Z2F9Z3"
+}

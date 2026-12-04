@@ -21,10 +21,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 1,
-    "type": "influence",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1
+    "type": "influence"
   },
   "effects": [],
   "sort": 0,

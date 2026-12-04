@@ -134,11 +134,7 @@
         "type": "perk",
         "role": null
       }
-    },
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
-    "choice": null
+    }
   },
   "effects": [
     {

@@ -21,8 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "35ef": {
         "uuid": "Compendium.essence20.pr_crb.Item.zEXsqbXfA6hADBuh",
@@ -52,8 +50,7 @@
         "type": "perk",
         "role": null
       }
-    },
-    "numChoices": 2
+    }
   },
   "effects": [],
   "sort": 1200000,

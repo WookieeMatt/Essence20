@@ -1,0 +1,44 @@
+{
+  "folder": "a7CbOB9gxQ1Xn8cK",
+  "name": "Follow Me",
+  "type": "perk",
+  "_id": "TF8HPzoPEXSG57u9",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Follow Me","steps":[{"do":"chat","text":"Every PC may move up to their current Mode's Movement right now."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Optimus Prime (Orion Pax)'s Summon card, for 3 Allegiance Points. Left to the table: every PC moves up to their current Mode's Movement.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 45
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!TF8HPzoPEXSG57u9"
+}

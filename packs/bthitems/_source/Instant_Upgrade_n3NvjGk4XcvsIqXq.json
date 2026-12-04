@@ -1,0 +1,44 @@
+{
+  "folder": "saCmIzb6FTRKeFvH",
+  "name": "Instant Upgrade",
+  "type": "perk",
+  "_id": "n3NvjGk4XcvsIqXq",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Instant Upgrade","steps":[{"do":"chat","text":"Alpha 5 beams over a better-suited weapon (same availability or lower)."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Alpha 5's Summon card, for 3 Allegiance Points. Left to the table: the GM picks a weapon of the same availability or lower suited to the current enemy.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 20
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!n3NvjGk4XcvsIqXq"
+}

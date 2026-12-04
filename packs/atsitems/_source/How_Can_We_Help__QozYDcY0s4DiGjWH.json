@@ -1,0 +1,44 @@
+{
+  "folder": "V5sRBCYRwmir2tMJ",
+  "name": "How Can We Help?",
+  "type": "perk",
+  "_id": "QozYDcY0s4DiGjWH",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"How Can We Help?","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","edge":true,"appliesWhen":["not:roll:initiative"],"uses":99,"until":"endOfNextTurn","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Space Patrol Delta Agent's Summon card, for 1 Allegiance Point. Banks an Edge on every roll until the end of their next turn, which cancels any Snag they get.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Across the Stars",
+      "page": 133
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QozYDcY0s4DiGjWH"
+}

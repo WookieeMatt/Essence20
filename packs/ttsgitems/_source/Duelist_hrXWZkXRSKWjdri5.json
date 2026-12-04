@@ -1,0 +1,44 @@
+{
+  "folder": "SBEuIcmCM0FHnue9",
+  "name": "Duelist",
+  "type": "perk",
+  "_id": "hrXWZkXRSKWjdri5",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Duelist","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"require","beforeCost":true,"check":["target:data:system.threatLevel<=6"],"message":"Only an enemy of Threat Level 6 or less."},{"do":"chat","text":"Arkon draws {target} into a duel; both leave the scene."}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Arkon, Sword of Circina's Summon card, for 3 Allegiance Points. Removing the two from the scene is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 113
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hrXWZkXRSKWjdri5"
+}

@@ -1,5 +1,7 @@
 import { getMissionEpoch, getSceneEpoch, getUses, markUsed } from "../resources/scene-clock.mjs";
 import { ruleContactAllegiance } from "../../rules/plugins/resources/contact-allegiance.mjs";
+import { registerResource } from "../../rules/steps.mjs";
+import { BOOK_CONTACTS, bookContact, contactPerkUuids } from "./contact-catalog.mjs";
 import { itemsOf, sourceOfOrUndefined as sourceOf } from "../../items/shared/item-lookups.mjs";
 import { rosterRemoval } from "../../util/roster.mjs";
 
@@ -22,6 +24,12 @@ import { rosterRemoval } from "../../util/roster.mjs";
  * - The Perks: Networker (and its Hang-Up), Trusted Contact, Contact Connection, International
  *   Network, Contact: Nebulan Technician, Contact: Combiner Team, Fortified Bond, Worthy Contact,
  *   Lasting Alliances, Hometown Hero, Emissary, Devious Alliance, Learned from the Best.
+ * - Book Contacts (contact-catalog.mjs): the named Contacts printed in the Power Rangers and Transformers
+ *   books. "Add a book Contact" on the Contacts tab builds one with its Contact Perks from the packs; a
+ *   Perk with Use rules runs them when its card button is pressed (contact-perk-run.mjs), paying from the
+ *   Contact's Allegiance Points - the rules' {allegiance: true} resource.
+ * - Team Contacts (Beneath the Helmet p.20): contactRules.team - no summoning, always at hand; the card
+ *   is posted without a Standard action, a once-a-scene limit or a call count.
  */
 
 const uuid = (pack, id) => `Compendium.essence20.${pack}.Item.${id}`;
@@ -40,6 +48,8 @@ export const CONTACT = {
   hometownHero: uuid('field_guide_action_adventure', 'pJXbVsqZFoYgSBnZ'),
   contactConnection: uuid('field_guide_action_adventure', '9cASTw6nAfEr8B9B'),
   trustedContact: uuid('field_guide_action_adventure', 'jggXA81nelTSlRNV'),
+  phantomRanger: uuid('power_rangers_adventures', 'yDyHt95CJEDOszey'),
+  whiteKnight: uuid('power_rangers_adventures', 'kTIE42NrJBJz9ZtW'),
 };
 
 const T = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
@@ -48,7 +58,7 @@ const has = (actor, id) => itemsOf(actor).some(item => sourceOf(item) == id);
 const count = (actor, id) => itemsOf(actor).filter(item => sourceOf(item) == id).length;
 
 const USE_KINDS = ['networker', 'deviousAlliance', 'emissary', 'fortifiedBond', 'lastingAlliance', 'worthyContact', 'internationalNetwork',
-  'learnedFromTheBest', 'combinerTeam', 'nebulanTechnician', 'contactConnection', 'trustedContact'];
+  'learnedFromTheBest', 'combinerTeam', 'nebulanTechnician', 'contactConnection', 'trustedContact', 'phantomRanger', 'whiteKnight'];
 const BY_SOURCE = Object.fromEntries(USE_KINDS.map(kind => [CONTACT[kind], kind]));
 
 export function contactKindOf(item) {
@@ -211,6 +221,33 @@ async function setLeft(contact, left, extra = {}) {
   await contact.setFlag('essence20', 'contact', { ...stateOf(contact), ...extra, left: Math.max(0, left), mission: getMissionEpoch() });
 }
 
+/**
+ * Add (or, negative, take) Allegiance Points, through the GM when this user can't write to the Contact.
+ * Resolves false when there aren't enough to take.
+ */
+export async function changeAllegiance(contact, delta) {
+  const left = allegianceLeft(contact);
+  if (delta < 0 && left < -delta) {
+    return false;
+  }
+
+  const next = { ...stateOf(contact), left: Math.max(0, left + delta), mission: getMissionEpoch() };
+  const { needsGmRelay, relayToGm } = await import("../world/gm-relay.mjs");
+  if (needsGmRelay(contact)) {
+    await relayToGm(contact, 'setFlag', ['essence20', 'contact', next]);
+  } else {
+    await contact.setFlag('essence20', 'contact', next);
+  }
+
+  return true;
+}
+
+// {allegiance: true} in a rule's spend / gainResource: the Allegiance Points of the Contact whose Perk is running.
+registerResource('allegiance', {
+  read: (resource, ctx) => (ctx.contact ? allegianceLeft(ctx.contact) : 0),
+  change: (amount, resource, ctx) => (ctx.contact ? changeAllegiance(ctx.contact, amount) : false),
+});
+
 /* -------------------------------------------- */
 /*  Summoning                                    */
 /* -------------------------------------------- */
@@ -247,6 +284,11 @@ function callsLeft(contact, summoner) {
 export async function summonContact(summoner, contact, { pay = async () => true, again = false } = {}) {
   if (!isContact(contact)) {
     return null;
+  }
+
+  // A Team Contact (Beneath the Helmet p.20) is always at hand: no summoning, so no action, limit or call count.
+  if (rulesOf(contact).team) {
+    return postContactCard(summoner, contact, allegianceLeft(contact));
   }
 
   if (!again && getUses(summoner, 'summonContact', 'scene') >= 1) {
@@ -317,19 +359,61 @@ async function postContactCard(summoner, contact, left) {
     foundry.utils.escapeHTML(perk.name)} (${perk.system?.allegianceCost ?? 1})</button>`).join('');
   return ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor: summoner }),
-    content: `<div class="e20-contact-card"><p>${T('E20.ContactSummoned', { name: summoner.name, contact: contact.name, left })}</p><div class="flexcol">${buttons}</div></div>`,
-    flags: { essence20: { contactCard: { contact: contact.uuid } } },
+    content: `<div class="e20-contact-card"><p>${T(rulesOf(contact).team ? 'E20.ContactTeamCalled' : 'E20.ContactSummoned', { name: summoner.name, contact: contact.name, left })}</p><div class="flexcol">${buttons}</div></div>`,
+    flags: { essence20: { contactCard: { contact: contact.uuid, summoner: summoner.uuid } } },
   });
 }
 
+/** Who a Contact card's Perks are used for: the card's summoner, else this user's character. */
+async function cardActorOf(button) {
+  const message = globalThis.game?.messages?.get?.(button.closest?.('[data-message-id]')?.dataset?.messageId);
+  const summoner = message?.flags?.essence20?.contactCard?.summoner;
+  return (summoner ? await fromUuid(summoner) : null) ?? globalThis.game?.user?.character ?? null;
+}
+
 /**
- * A Contact Perk from the card: spend its cost from the pool, and post what it does.
+ * A Contact Perk from the card: spend its cost from the pool, and post what it does. A Perk with Use rules
+ * (the book Contacts' Perks) runs them for the card's summoner (contact-perk-run.mjs).
  * @param {HTMLElement} button
  */
 export async function onContactPerk(button) {
   const contact = await fromUuid(button.dataset.contact);
   const perk = contact?.items?.get?.(button.dataset.perk);
   if (!contact || !perk) {
+    return;
+  }
+
+  const { hasContactRules, runContactPerk } = await import("./contact-perk-run.mjs");
+  const actor = hasContactRules(perk) ? await cardActorOf(button) : null;
+  if (actor) {
+    const before = allegianceLeft(contact);
+    const result = await runContactPerk(perk, contact, actor, {
+      left: () => allegianceLeft(contact),
+      pay: amount => changeAllegiance(contact, -amount),
+    });
+    if (result?.short) {
+      ui.notifications.warn(T('E20.ContactNotEnough', { name: contact.name, left: allegianceLeft(contact), cost: result.cost }));
+      return;
+    }
+
+    // Stopped before paying (no target, a gate that didn't hold): say why in chat, as a Use does, and spend nothing.
+    if (!result?.ran) {
+      if (result?.chat?.length) {
+        await ChatMessage.create({
+          speaker: ChatMessage.getSpeaker({ actor: contact }),
+          whisper: [game.user.id],
+          content: [`<p><strong>${foundry.utils.escapeHTML(perk.name)}</strong></p>`, ...result.chat].join('<br>'),
+        });
+      }
+
+      return;
+    }
+
+    const head = T('E20.ContactPerkUsed', { contact: contact.name, perk: result.label && result.label != perk.name ? `${perk.name}: ${result.label}` : perk.name, cost: Math.max(result.cost, before - allegianceLeft(contact)), left: allegianceLeft(contact) });
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: contact }),
+      content: [`<p>${head}</p>`, ...result.chat].join('<br>'),
+    });
     return;
   }
 
@@ -375,16 +459,31 @@ export async function restContact(actor) {
 /**
  * Make a Contact for a PC and list it on their Contacts tab.
  * @param {Actor} owner
- * @param {Object} options   {name, allegiance, rules, perks: [{name, cost}], temporary}
+ * @param {Object} options   {name, allegiance, rules, perks: [{name, cost} | {uuid}], temporary, gaining}. A {uuid}
+ *   perk is copied from its compendium Contact Perk, rules and all.
  * @param {Item} grantor
  */
-export async function createContact(owner, { name, allegiance = 3, rules = {}, perks = [], temporary = false }, grantor = null) {
+export async function createContact(owner, { name, allegiance = 3, rules = {}, perks = [], temporary = false, gaining = '' }, grantor = null) {
   const { createViaGm } = await import("../world/gm-relay.mjs");
+  const items = [];
+  for (const perk of perks) {
+    const source = perk.uuid ? await fromUuid(perk.uuid) : null;
+    if (source) {
+      const copy = source.toObject();
+      delete copy._id;
+      delete copy.folder;
+      foundry.utils.setProperty(copy, '_stats.compendiumSource', perk.uuid);
+      items.push(copy);
+    } else if (!perk.uuid) {
+      items.push({ name: perk.name, type: 'perk', system: { type: 'contact', allegianceCost: perk.cost ?? 1 } });
+    }
+  }
+
   const data = {
     name, type: 'npc', img: grantor?.img ?? undefined,
-    system: { isContact: true, allegiancePoints: allegiance },
+    system: { isContact: true, allegiancePoints: allegiance, ...(gaining ? { gainingTheContact: gaining } : {}) },
     ownership: foundry.utils.deepClone(owner.ownership ?? {}),
-    items: perks.map(perk => ({ name: perk.name, type: 'perk', system: { type: 'contact', allegianceCost: perk.cost ?? 1 } })),
+    items,
     flags: { essence20: { contactOf: owner.uuid, contactRules: rules, grantedBy: grantor ? sourceOf(grantor) ?? null : null, temporaryContact: temporary || null } },
   };
   const createdUuid = await createViaGm('actor', { data });
@@ -392,6 +491,48 @@ export async function createContact(owner, { name, allegiance = 3, rules = {}, p
   if (contact) {
     const { setEntryAndAddActor } = await import("../../sheet-handlers/drop-handler.mjs");
     await setEntryAndAddActor(contact, owner);
+  }
+
+  return contact;
+}
+
+/**
+ * Build one of the books' named Contacts (contact-catalog.mjs) for a PC, with its Contact Perks from the packs.
+ * @param {Actor} owner
+ * @param {String} key          The catalog entry's key.
+ * @param {Item} [grantor]      The Perk that gave it, if any.
+ * @param {Object} [options]    {allegiance: a different pool (Time of Knight's 5-point White Knight), storyPoint, temporary}
+ * @returns {Promise<Actor|null>}
+ */
+export async function createBookContact(owner, key, grantor = null, options = {}) {
+  const entry = bookContact(key);
+  if (!entry || !owner) {
+    return null;
+  }
+
+  const rules = entry.team ? { window: 'mission', uses: 1, team: true } : { window: 'mission', uses: 1 };
+  if (entry.storyPoint || options.storyPoint) {
+    rules.storyPoint = true;
+  }
+
+  const gaining = [entry.gain, entry.hangUp ? T('E20.ContactHangUpNote', { name: entry.hangUp }) : ''].filter(Boolean).join(' · ');
+  return createContact(owner, {
+    name: entry.name, allegiance: options.allegiance ?? entry.allegiance, rules, gaining,
+    perks: contactPerkUuids(entry).map(uuid => ({ uuid })), temporary: options.temporary ?? false,
+  }, grantor);
+}
+
+/** The Contacts tab's "Add a book Contact": pick a named Contact from the books and build it. */
+export async function addBookContact(owner) {
+  const { chooseSelect } = await import("../resources/grants.mjs");
+  // One heading per book, in the catalog's order; names A-Z under each.
+  const books = [...new Set(BOOK_CONTACTS.map(entry => entry.book))];
+  const options = BOOK_CONTACTS.map(entry => ({ value: entry.key, label: `${entry.name} (p.${entry.page})`, group: entry.book }))
+    .sort((a, b) => books.indexOf(a.group) - books.indexOf(b.group) || a.label.localeCompare(b.label));
+  const key = await chooseSelect(T('E20.ContactAddBook'), T('E20.ContactAddBookPrompt'), options);
+  const contact = key ? await createBookContact(owner, key) : null;
+  if (contact) {
+    ui.notifications.info(T('E20.ContactMade', { name: owner.name, contact: contact.name }));
   }
 
   return contact;
@@ -493,15 +634,47 @@ const HANDLERS = {
       return null;
     }
 
-    const contact = await createContact(owner, {
-      name: item.name.replace(/^Contact:\s*/, ''), allegiance: 3, rules: { window: 'mission', uses: 1, storyPoint: true },
-      perks: [{ name: 'Here, Let Me', cost: 1 }, { name: 'I Brought a Little Something', cost: 2 }, { name: 'Just a Little Adjustment', cost: 1 }],
-    }, item);
+    const contact = await createBookContact(owner, 'nebulanTechnician', item);
+    return contact ? T('E20.ContactMade', { name: owner.name, contact: contact.name }) : null;
+  },
+  // Contact: Phantom Ranger (Phantom Gambit p.44, reprinting Across the Stars p.133): a Story Point and a
+  // Standard action summon it with 3 Allegiance Points.
+  async phantomRanger(owner, item) {
+    if (madeBy(owner, item).length) {
+      ui.notifications.info(T('E20.ContactAlreadyMade'));
+      return null;
+    }
+
+    const contact = await createBookContact(owner, 'phantomRangerAts', item, { storyPoint: true });
+    return contact ? T('E20.ContactMade', { name: owner.name, contact: contact.name }) : null;
+  },
+  // Contact: The White Knight (Time of Knight p.25, A Jump Through Time p.61): 3 Allegiance Points.
+  async whiteKnight(owner, item) {
+    if (madeBy(owner, item).length) {
+      ui.notifications.info(T('E20.ContactAlreadyMade'));
+      return null;
+    }
+
+    const contact = await createBookContact(owner, 'whiteKnight', item);
     return contact ? T('E20.ContactMade', { name: owner.name, contact: contact.name }) : null;
   },
   // Contact: Combiner Team (Enigma of Combination p.40): its Allegiance Points and Contact Perks vary
-  // by team. Asked.
+  // by team - the Aerialbots (p.98) and Protectobots (p.108) are printed; any other team is asked.
   async combinerTeam(owner, item) {
+    const { chooseSelect } = await import("../resources/grants.mjs");
+    const team = await chooseSelect(item.name, T('E20.ContactCombinerTeamPick'), [
+      ...['aerialbotTeam', 'protectobotTeam'].map(key => ({ value: key, label: bookContact(key)?.name ?? key })),
+      { value: 'other', label: T('E20.ContactCombinerTeamOther') },
+    ]);
+    if (!team) {
+      return null;
+    }
+
+    if (team != 'other') {
+      const made = await createBookContact(owner, team, item);
+      return made ? T('E20.ContactMade', { name: owner.name, contact: made.name }) : null;
+    }
+
     const answer = await foundry.applications.api.DialogV2.wait({
       window: { title: item.name },
       classes: ["window-app", "e20-window"],

@@ -25,12 +25,8 @@
       "increaseValue": 1
     },
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
     "isRoleVariant": false,
-    "hasChoice": false,
     "hasMorphedToughnessBonus": false,
-    "numChoices": 1,
     "prerequisite": "",
     "selectionLimit": 1,
     "source": {
@@ -38,7 +34,6 @@
       "page": 47
     },
     "type": "general",
-    "value": 0,
     "version": "powerRangers"
   },
   "effects": [],

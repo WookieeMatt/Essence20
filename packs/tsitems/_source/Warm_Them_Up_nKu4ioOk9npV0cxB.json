@@ -1,0 +1,44 @@
+{
+  "folder": "6RCnmnVkFjom4gKf",
+  "name": "Warm Them Up",
+  "type": "perk",
+  "_id": "nKu4ioOk9npV0cxB",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Warm Them Up","steps":[{"do":"spend","resource":{"allegiance":true},"amount":{"min":0,"max":1},"prompt":"Spend 1 more Allegiance Point for +1 damage?"},{"do":"damage","to":"enemies:9999","amount":"2 + @var.spent","damageType":"fire"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Monsterbot Team Contact's Summon card, for 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 75
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!nKu4ioOk9npV0cxB"
+}

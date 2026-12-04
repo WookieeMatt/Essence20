@@ -1,0 +1,44 @@
+{
+  "folder": "SIFWfpGtEapGZsEE",
+  "name": "Obey!",
+  "type": "perk",
+  "_id": "DK5t6B1l4lfeqS64",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Obey!","steps":[{"do":"target","max":2,"beforeCost":true},{"do":"chat","text":"Until the end of the next round, the targets must attack whoever the team chooses."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Lord Drakkon's Summon card, for 2 Allegiance Points. Left to the GM: the two enemies attack the chosen target when they can.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 29
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DK5t6B1l4lfeqS64"
+}

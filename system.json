@@ -103,9 +103,6 @@
       "shield": {
         "htmlFields": ["description"]
       },
-      "specialization": {
-        "htmlFields": ["description"]
-      },
       "spell": {
         "htmlFields": ["description"]
       },

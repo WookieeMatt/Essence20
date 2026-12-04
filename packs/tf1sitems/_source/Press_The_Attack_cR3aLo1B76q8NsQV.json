@@ -1,0 +1,44 @@
+{
+  "folder": "Bg24JcXFIIGjBrF2",
+  "name": "Press The Attack",
+  "type": "perk",
+  "_id": "cR3aLo1B76q8NsQV",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Press The Attack","steps":[{"do":"pickAlly","includeSelf":true,"max":6},{"do":"bank","to":"targets","edge":true,"appliesWhen":["attack"],"uses":99,"until":"endOfRound"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Megatron (D-16)'s Summon card, for 2 Allegiance Points. Pick the allies who hit last round.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 37
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!cR3aLo1B76q8NsQV"
+}

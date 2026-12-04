@@ -1,0 +1,44 @@
+{
+  "folder": "jpNYOeHEjspX3uXW",
+  "name": "Freeze! Put 'em up!",
+  "type": "perk",
+  "_id": "ahBFWk3woBgxrduq",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Freeze! Put 'em up!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"bank","to":"target","snag":true,"appliesWhen":["not:roll:initiative"],"uses":99,"until":"endOfNextTurn","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Silver Guardians's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 60
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!ahBFWk3woBgxrduq"
+}

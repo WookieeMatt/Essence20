@@ -618,3 +618,28 @@ Hidden / changed:
 Left for 6.1 (P4), unchanged: remove the fields and `E20.perkChoiceTypes` (and with them the `PerkChoice<Type>` labels and the
 legacy notice / perk-choice-details.mjs's legacy half), the migrateData shim, and the dead old-picker code listed under
 "Left / P3 needs". Not live-tested in Foundry.
+
+## Phase 4 - done 2026-12-04 (on 6.0.8-Additions, ahead of 6.1 at the user's request)
+
+The old picker is gone:
+
+- **Fields.** Perk: `choice`, `choiceEssence`, `choiceType`, `hasChoice`, `numChoices`, `value`. Hang-Up: `choice`,
+  `choiceType`, `hasChoice`. The other deprecated Perk fields (`canActivate`, `hasMorphedToughnessBonus`, `prerequisite`,
+  `reroll`) stay for now. `E20.perkChoiceTypes`, the `PerkChoice<Type>` labels, the legacy notice and 30 other lang keys
+  used only by the removed code are gone too.
+- **The migrateData shim.** `Essence20Item.migrateData` calls `rules/choice-read.mjs#keepOldPicker` before the schema
+  prunes anything. An old copy's pick goes to `flags.essence20.legacyChoice`, and its non-default picker settings go to
+  `flags.essence20.legacyPicker`. `legacyPickerOf(item)` reads them back: the flag, then raw `system`, then the defaults.
+  `migration.mjs#storedSystem` merges it in, so M1 / M2 / the fold see what they saw before. `unset()` deletes the kept
+  flag key, and the raw `system` key too when raw data still has one.
+- **Code.** Removed: `apps/multi-choice-selector.mjs` and its template, `mechanics/characters/hang-up-choice.mjs`, the
+  `UniqueChoice` rule plugin, and perk-handler's `onMultiSkillPerkDrop`, `getAlreadyChosenExpertiseSkills` and
+  `grantsAnyGeneralPerk`. `onPerkDrop` keeps only the Spectrum Shift branch, the timesTaken / advances handling and the
+  role-variant handling. `setPerkValues` no longer clones `numChoices`, because Grid Tap now reaches the sub-Perk pick
+  through `@choiceCount`. `onPerkDelete` reads the old pick's type and value through `legacyPickerOf`.
+- **Packs.** The six keys are stripped from 463 perk / hangUp `_source` files. `choice-checks.mjs` still asserts against
+  raw JSON, so it works the same.
+- **Tests.** The picker tests are removed. The new `rules/choice-read-p4.test.js` covers the shim, the reader and the flag
+  deletion. Old copies now have their `hasChoice` deleted, where before it was reset to `false`.
+
+The world migration still runs only behind the `needsMigrationVersion` bump at release.

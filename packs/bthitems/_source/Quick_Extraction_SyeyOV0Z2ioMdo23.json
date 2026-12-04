@@ -1,0 +1,44 @@
+{
+  "folder": "saCmIzb6FTRKeFvH",
+  "name": "Quick Extraction",
+  "type": "perk",
+  "_id": "SyeyOV0Z2ioMdo23",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Quick Extraction","steps":[{"do":"chat","text":"{name} is teleported back to the Command Center."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Alpha 5's Summon card, for 1 Allegiance Point. Left to the table: the teleport home.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 20
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!SyeyOV0Z2ioMdo23"
+}

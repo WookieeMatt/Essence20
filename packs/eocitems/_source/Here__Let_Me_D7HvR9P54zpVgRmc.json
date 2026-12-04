@@ -1,0 +1,44 @@
+{
+  "folder": "2BfQV79uohZEZY3V",
+  "name": "Here, Let Me",
+  "type": "perk",
+  "_id": "D7HvR9P54zpVgRmc",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Here, Let Me","steps":[{"do":"pickAlly","includeSelf":true},{"do":"chat","text":"{target} may ignore a weapon's Mounted or Reload trait during the following round."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Nebulan Technician's Summon card, for 1 Allegiance Point. Left to the table: ignoring a weapon's Mounted or Reload trait for the following round.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Enigma of Combination",
+      "page": 39
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!D7HvR9P54zpVgRmc"
+}

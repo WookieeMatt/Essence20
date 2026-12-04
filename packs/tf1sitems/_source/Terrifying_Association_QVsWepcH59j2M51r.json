@@ -1,0 +1,44 @@
+{
+  "folder": "Bg24JcXFIIGjBrF2",
+  "name": "Terrifying Association",
+  "type": "perk",
+  "_id": "QVsWepcH59j2M51r",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Terrifying Association","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","edge":true,"appliesWhen":["skill:intimidation"]}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Megatron (D-16)'s Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 37
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!QVsWepcH59j2M51r"
+}

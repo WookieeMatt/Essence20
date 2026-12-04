@@ -1004,14 +1004,6 @@ describe('round 33: mark setters, endOfNextRound', () => {
   });
 });
 
-describe('round 34: specializedIn', () => {
-  test('self:specializedIn:<skill> - holds a Specialization item in that Skill', () => {
-    const actor = makeActor([], { items: [{ id: 's1', type: 'specialization', name: 'Chemistry', system: { skill: 'science' } }] });
-    expect(evaluateTag('self:specializedIn:science', contextFor({ self: actor }))).toBe(true);
-    expect(evaluateTag('self:specializedIn:technology', contextFor({ self: actor }))).toBe(false);
-  });
-});
-
 test('specializedIn reads system.skills.<skill>.specializations; roll:specialized counts a chosen Specialization', () => {
   const actor = makeActor([]);
   actor.system.skills = { science: { specializations: { a1: { name: 'Chemistry' } } } };

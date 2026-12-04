@@ -22,7 +22,6 @@
     "prerequisite": "",
     "selectionLimit": 2,
     "type": "role",
-    "hasChoice": false,
     "advances": {
       "canAdvance": true,
       "type": "rerolls"

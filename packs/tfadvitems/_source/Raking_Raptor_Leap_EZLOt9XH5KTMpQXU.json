@@ -1,0 +1,44 @@
+{
+  "folder": "dtps5DkGF8TqgbMS",
+  "name": "Raking Raptor Leap",
+  "type": "perk",
+  "_id": "EZLOt9XH5KTMpQXU",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Raking Raptor Leap","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":2,"damageType":"sharp"},{"do":"applyCondition","to":"target","condition":"prone"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Slash's Summon card, for 2 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "From Yesterday to Today",
+      "page": 22
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!EZLOt9XH5KTMpQXU"
+}

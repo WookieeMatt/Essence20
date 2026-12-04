@@ -1,0 +1,44 @@
+{
+  "folder": "Bg24JcXFIIGjBrF2",
+  "name": "Enrage Allies",
+  "type": "perk",
+  "_id": "eMCamIRxZbpZAFpz",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Enrage Allies","steps":[{"do":"chat","text":"Each PC gains 3 Anger Points for the scene (once a turn, a Free action: ↑1 on attacks, +1 damage, or a Specialization)."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Megatron (D-16)'s Summon card, for 3 Allegiance Points. Left to the table: 3 Anger Points per PC for the scene.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 37
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!eMCamIRxZbpZAFpz"
+}

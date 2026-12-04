@@ -26,7 +26,7 @@ const { ruleResistsAttack } = await import('./plugins/combat/attack-resistance.m
 const { ruleDamageImmune } = await import('./plugins/combat/damage-immunity.mjs');
 const { holderChoiceOfTag } = await import('./plugins/tags/holder-choice-of-tag.mjs');
 const { legacyChoiceUpdates, legacyValue } = await import('./legacy-choices.mjs');
-const { getAlreadyChosenExpertiseSkills, onPerkDelete } = await import('../sheet-handlers/perk-handler.mjs');
+const { onPerkDelete } = await import('../sheet-handlers/perk-handler.mjs');
 const { ENERGY_AFFINITY_ID, isEnergyAffinityElementAttack } = await import('../items/attacks/energy-affinity.mjs');
 const { hasPhantomFocusOption } = await import('../items/healing/phantom-focus.mjs');
 const { TF1, favoriteWeaponOf } = await import('../items/shared/condition-damage-buttons.mjs');
@@ -330,13 +330,6 @@ describe('JS readers', () => {
   test('Favorite Weapon with no pick: null, as before', () => {
     const actor = makeActor([{ flags: { core: { sourceId: TF1.favoriteWeapon } }, system: { choice: '' } }]);
     expect(favoriteWeaponOf(actor)).toBeNull();
-  });
-
-  test('getAlreadyChosenExpertiseSkills: legacy picks as before; rules / list picks too', () => {
-    const unique = { rules: [{ type: 'UniqueChoice' }] };
-    const actor = makeActor([{ system: { choice: 'athletics' } }, { system: { choice: null } }, chooser('rules', ['stealth', 'brawn'])]);
-    const perk = { flags: { core: { sourceId: SOURCE } }, system: { choice: null, ...unique } };
-    expect(getAlreadyChosenExpertiseSkills(actor, perk)).toEqual(['athletics', 'stealth', 'brawn']);
   });
 
   test('onPerkDelete undoes the old picker\'s baked value only (never a rules choice)', async () => {

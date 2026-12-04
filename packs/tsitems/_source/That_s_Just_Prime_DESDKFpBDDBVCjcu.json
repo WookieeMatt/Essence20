@@ -1,0 +1,44 @@
+{
+  "folder": "3EFr2siKd4VGqzGb",
+  "name": "That's Just Prime",
+  "type": "perk",
+  "_id": "DESDKFpBDDBVCjcu",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"That's Just Prime","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","upshift":2,"appliesWhen":[{"any":["skill:brawn","skill:persuasion","skill:science"]}]}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Optimus Primal's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 98
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!DESDKFpBDDBVCjcu"
+}

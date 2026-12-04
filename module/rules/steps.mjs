@@ -484,6 +484,13 @@ const T = (key, data) => {
   return text && text != full ? text : `${key}${data ? ` ${JSON.stringify(data)}` : ''}`;
 };
 
+/** A damage type's display name for chat ("Element/Energy", not "element"); an unknown key shows as written. */
+const damageTypeLabel = type => {
+  const key = globalThis.CONFIG?.E20?.damageTypes?.[type];
+  // CONFIG.E20 holds the i18n keys until setup localizes them in place; localize() passes a label through.
+  return key ? globalThis.game?.i18n?.localize?.(key) || key : type;
+};
+
 // The last mark `keep` order stamp handed out (step mark, keep: N).
 let markOrder = 0;
 
@@ -668,13 +675,44 @@ export function rolePointsOf(actor, name = null) {
     ?? items.find(item => item.type == 'rolePoints') ?? null;
 }
 
+/** Resource kinds added from outside the engine: key -> {read(resource, ctx), change(amount, resource, ctx)}. */
+const RESOURCES = new Map();
+
+/**
+ * Add a resource kind, named by a key on the reference ({allegiance: true}). `read` answers what there is now;
+ * `change` adds (or, negative, takes) an amount - a false answer means it couldn't.
+ */
+export function registerResource(key, { read, change }) {
+  RESOURCES.set(key, { read, change });
+}
+
+function customResource(resource) {
+  if (!resource || typeof resource != 'object') {
+    return null;
+  }
+
+  for (const [key, kind] of RESOURCES) {
+    if (resource[key]) {
+      return kind;
+    }
+  }
+
+  return null;
+}
+
 /**
  * A resource reference: {pool: key} (a Pool on the rule's item), {path: "system.x.value"} (a number
  * on the actor), {rolePoints: true} (the actor's Role Points - Cheer, Terror...; {rolePoints: "Moxie"} for
  * the Role Points item of that name), or
- * {storyPoints: true} (the party's Story Points).
+ * {storyPoints: true} (the party's Story Points), or a kind added with registerResource ({allegiance: true} - a
+ * summoned Contact's Allegiance Points, mechanics/companions/contacts.mjs).
  */
 export function readResource(resource, ctx) {
+  const custom = customResource(resource);
+  if (custom) {
+    return Number(custom.read(resource, ctx)) || 0;
+  }
+
   if (resource?.rolePoints) {
     return Number(rolePointsOf(ctx.actor, resource.rolePoints)?.system?.resource?.value) || 0;
   }
@@ -709,6 +747,15 @@ export function canAfford(resource, amount, ctx) {
 export async function changeResource(resource, amount, ctx, { overMax = false } = {}) {
   if (!resource || !amount) {
     return true;
+  }
+
+  const custom = customResource(resource);
+  if (custom) {
+    if (amount < 0 && readResource(resource, ctx) < -amount) {
+      return false;
+    }
+
+    return (await custom.change(amount, resource, ctx)) !== false;
   }
 
   if (resource.storyPoints) {
@@ -923,9 +970,9 @@ const HANDLERS = {
     for (const actor of recipients(step, ctx)) {
       if (actor.isOwner) {
         await applyDamage(actor, amount, type);
-        ctx.chat.push(T('Damaged', { name: escape(actor.name), amount, type }));
+        ctx.chat.push(T('Damaged', { name: escape(actor.name), amount, type: escape(damageTypeLabel(type)) }));
       } else {
-        ctx.chat.push(T('DamageForGm', { name: escape(actor.name), amount, type }));
+        ctx.chat.push(T('DamageForGm', { name: escape(actor.name), amount, type: escape(damageTypeLabel(type)) }));
       }
     }
   },

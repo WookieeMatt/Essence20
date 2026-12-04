@@ -21,9 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
     "items": {
       "aa01": {
         "uuid": "Compendium.essence20.cobra_codex.Item.wCL3rJOEDZVHVg6g",

@@ -1,0 +1,44 @@
+{
+  "folder": "IF7Fz6lBmEFnZNiZ",
+  "name": "Time's Up!",
+  "type": "perk",
+  "_id": "rDS8xUj7TZgANkAa",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Time's Up!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"require","beforeCost":true,"check":["target:type:npc","target:data:system.health.value<=3"],"message":"Only a Threat with 3 or less Health left."},{"do":"applyCondition","to":"target","condition":"defeated"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Time Force Agent's Summon card, for 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!rDS8xUj7TZgANkAa"
+}

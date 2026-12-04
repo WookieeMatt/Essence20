@@ -28,9 +28,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 1,
-    "type": "role",
-    "hasChoice": false,
-    "choiceType": "none"
+    "type": "role"
   },
   "effects": [],
   "sort": 200000,

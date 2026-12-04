@@ -19,9 +19,6 @@
       "page": 68
     },
     "prerequisite": "",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
     "selectionLimit": 1,
     "type": "influence"
   },

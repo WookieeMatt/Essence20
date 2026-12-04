@@ -21,10 +21,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 1,
-    "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "choiceEssence": "social"
+    "type": "role"
   },
   "effects": [
     {

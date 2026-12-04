@@ -46,10 +46,7 @@
         "name": "Well-Traveled",
         "type": "perk"
       }
-    },
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1
+    }
   },
   "effects": [],
   "flags": {},

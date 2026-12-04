@@ -1,0 +1,44 @@
+{
+  "folder": "zDUTBAALupPfV3GY",
+  "name": "Unlikely Allies",
+  "type": "perk",
+  "_id": "Y3Uye4JipxObRstm",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Unlikely Allies","steps":[{"do":"chat","text":"Phineas talks a Morlock enemy out of the fight for this scene."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Phineas's Summon card, for 2 Allegiance Points. Left to the table: one Morlock enemy stands down for the scene.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 21
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Y3Uye4JipxObRstm"
+}

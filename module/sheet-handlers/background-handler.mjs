@@ -1,6 +1,5 @@
 import { storedNumber } from "./effect-boosted-fields.mjs";
 import ChoicesSelector from "../apps/choices-selector.mjs";
-import { applyHangUpChoice } from "../mechanics/characters/hang-up-choice.mjs";
 import { getItemsOfTypeFromSystemItems, getShiftedSkill } from "../util/utils.mjs";
 import { createItemCopies, deleteAttachmentsForItem } from "./attachment-handler.mjs";
 import { botSizeFor, fullMovement, movementLabel } from "../items/shared/alt-mode-chassis.mjs";
@@ -386,10 +385,7 @@ export async function _hangUpSelect(actor, uuid, parentItem) {
   const newItem = await Item.create(itemToCreate, { parent: actor });
   newItem.setFlag('core', 'sourceId', uuid);
   newItem.setFlag('essence20', 'parentId', parentItem._id);
-
-  // Some Hang-Ups record a player choice of their own (Augmented's damage type) - see
-  // mechanics/characters/hang-up-choice.mjs. A no-op for every Hang-Up that declares none.
-  await applyHangUpChoice(newItem);
+  // (A Hang-Up's own pick - Augmented's damage type - is its ChoiceSet rule, asked when it is created.)
 }
 
 /**

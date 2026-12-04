@@ -1,0 +1,44 @@
+{
+  "folder": "ZroKxVICjb2FyPme",
+  "name": "Mystical Strike",
+  "type": "perk",
+  "_id": "YRJTc5ChyWwHH9NV",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Mystical Strike","steps":[{"do":"target","beforeCost":true},{"do":"damage","to":"targets","amount":3,"damageType":"element"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Journey's Summon card, for 3 Allegiance Points. Target the enemies in the 10 ft x 10 ft area.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 114
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!YRJTc5ChyWwHH9NV"
+}

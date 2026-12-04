@@ -1,0 +1,44 @@
+{
+  "folder": "q5jJWRVyThgj5ZU8",
+  "name": "Minor Minions",
+  "type": "perk",
+  "_id": "cKajFSH9I1vTyTq8",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Minor Minions","steps":[{"do":"chat","text":"Finster 5 makes a Putty Patroller copy of one ally, with their weapons, until the end of the next round."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Finster 5's Summon card, for 1 Allegiance Point. Left to the table: a Putty Patroller copy of the team member (Core Rulebook p.210) until the end of the next round.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 28
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!cKajFSH9I1vTyTq8"
+}

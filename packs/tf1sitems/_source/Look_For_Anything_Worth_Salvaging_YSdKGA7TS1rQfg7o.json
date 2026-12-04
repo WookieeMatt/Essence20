@@ -1,0 +1,44 @@
+{
+  "folder": "69qmBWKUB5PuUMmn",
+  "name": "Look For Anything Worth Salvaging",
+  "type": "perk",
+  "_id": "YSdKGA7TS1rQfg7o",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Look For Anything Worth Salvaging","steps":[{"do":"chat","text":"B-127 turns up a Limited Kit of the team's choice."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from B-127's Summon card, for 2 Allegiance Points. Left to the table: a Limited Kit one of the PCs qualifies for.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 33
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!YSdKGA7TS1rQfg7o"
+}

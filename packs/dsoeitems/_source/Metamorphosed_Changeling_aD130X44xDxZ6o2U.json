@@ -70,16 +70,11 @@
       "increaseValue": 1
     },
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
     "isRoleVariant": false,
-    "hasChoice": false,
     "hasMorphedToughnessBonus": false,
-    "numChoices": 2,
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "origin",
-    "value": 0,
     "version": "powerRangers"
   },
   "effects": [],

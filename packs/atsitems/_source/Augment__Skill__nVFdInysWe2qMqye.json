@@ -19,9 +19,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 10,
-    "type": "general",
-    "hasChoice": false,
-    "choiceType": "none"
+    "type": "general"
   },
   "effects": [],
   "flags": {

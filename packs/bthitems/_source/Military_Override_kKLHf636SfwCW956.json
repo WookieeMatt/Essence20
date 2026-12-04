@@ -1,0 +1,44 @@
+{
+  "folder": "PAcAGjlejyEYzykD",
+  "name": "Military Override",
+  "type": "perk",
+  "_id": "kKLHf636SfwCW956",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Military Override","steps":[{"do":"chat","text":"Doctor K leans on the city's defense command."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Doctor K's Summon card, for 2 Allegiance Points. Left to the table: a story effect on the city defenses.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 21
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!kKLHf636SfwCW956"
+}

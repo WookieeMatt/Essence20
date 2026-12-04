@@ -1,0 +1,45 @@
+{
+  "folder": "rTFsmIsG5zmE1ptj",
+  "name": "Me Grimlock Love Challenge!",
+  "type": "perk",
+  "_id": "tch5BGXaXCwiBU4W",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Largest enemy: 3 Sharp","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":3,"damageType":"sharp"}]},
+      {"type":"Use","label":"Largest enemy, Towering or larger: 3 Sharp","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"require","beforeCost":true,"check":["target:size>=towering"],"message":"Only for a Towering or larger enemy."},{"do":"damage","to":"target","amount":3,"damageType":"sharp"}],"cost":{"allegiance":1}}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Grimlock's Summon card, for 2 Allegiance Points. Target the largest enemy. Against a Towering or larger enemy use the 1-point button.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 55
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!tch5BGXaXCwiBU4W"
+}

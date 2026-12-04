@@ -1,0 +1,44 @@
+{
+  "folder": "s1UZCLCuQyxqtlSE",
+  "name": "I've Got the Bill",
+  "type": "perk",
+  "_id": "3YpXCsYWd99cVygm",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"I've Got the Bill","steps":[{"do":"chat","text":"Anton covers the cost."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Anton Mercer's Summon card, for 3 Allegiance Points. Left to the table: a piece of equipment (Prototype or below) for a scene, or one Wealth test passed.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 57
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!3YpXCsYWd99cVygm"
+}

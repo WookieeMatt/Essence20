@@ -20,8 +20,6 @@
     },
     "items": {},
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
     "isRoleVariant": false,
     "hasMorphedToughnessBonus": false,
     "prerequisite": "",

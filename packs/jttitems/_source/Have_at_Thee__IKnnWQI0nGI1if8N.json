@@ -1,0 +1,44 @@
+{
+  "folder": "ibpfyKo2DeUeBXOD",
+  "name": "Have at Thee!",
+  "type": "perk",
+  "_id": "IKnnWQI0nGI1if8N",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Have at Thee!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"setVar","key":"roll","value":"1d6"},{"do":"damage","to":"target","amount":2,"damageType":"element","when":["var:roll>=3"]},{"do":"gainResource","resource":{"allegiance":true},"amount":1,"when":["var:roll<3"]}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from The White Knight's Summon card, for 1 Allegiance Point. On a 1-2 the Knight gets the Allegiance Point back.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!IKnnWQI0nGI1if8N"
+}

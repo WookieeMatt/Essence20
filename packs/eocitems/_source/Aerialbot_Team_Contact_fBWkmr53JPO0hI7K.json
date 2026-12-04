@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["ask:Max Allegiance Points 5+"]},
     "automation": {
-      "status": "partial",
-      "notes": "<p>Add it to a Contact made with Contact: Combiner Team so it shows on that Contact's Summon card. Left to the table: choosing and resolving the team's individual Contact Perks and their Allegiance costs.</p>"
+      "status": "full",
+      "notes": "<p>Contact: Combiner Team's Use button builds the Aerialbots as a Contact with their four Contact Perks (in this pack's Contacts folder). This item only marks which team a character is tied to.</p>"
     },
     "originalId": "",
     "description": "",

@@ -1,0 +1,44 @@
+{
+  "folder": "IVLjx86V5YGtJoba",
+  "name": "Activate Force Field",
+  "type": "perk",
+  "_id": "hkcjd2Rt9RpHx1e2",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Activate Force Field","steps":[{"do":"pickAlly","includeSelf":true},{"do":"chat","text":"{target} is wrapped in Defensor's force field: Resistance to all damage (except Indirect attacks) for 1 round."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Protectobots's Summon card, for 2 Allegiance Points. Left to the table: Resistance to all damage but Indirect attacks for 1 round, while Defensor is formed.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Enigma of Combination",
+      "page": 108
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!hkcjd2Rt9RpHx1e2"
+}

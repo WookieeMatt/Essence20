@@ -29,16 +29,12 @@
     },
     "items": {},
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
-    "hasChoice": false,
     "isRoleVariant": false,
     "hasMorphedToughnessBonus": false,
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "influence",
-    "version": "transformers",
-    "value": 40
+    "version": "transformers"
   },
   "effects": [
     {

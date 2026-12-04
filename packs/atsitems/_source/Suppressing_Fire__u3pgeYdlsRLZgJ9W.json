@@ -1,0 +1,44 @@
+{
+  "folder": "V5sRBCYRwmir2tMJ",
+  "name": "Suppressing Fire!",
+  "type": "perk",
+  "_id": "u3pgeYdlsRLZgJ9W",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Suppressing Fire!","steps":[{"do":"chat","text":"Until the Contact's next turn, any enemy that moves next to a team member takes 1 Stun damage."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Space Patrol Delta Agent's Summon card, for 2 Allegiance Points. Left to the table: 1 Stun damage to each enemy that moves next to a team member, until the Contact's next turn.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Across the Stars",
+      "page": 133
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!u3pgeYdlsRLZgJ9W"
+}

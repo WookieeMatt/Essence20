@@ -21,9 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
     "items": {
       "sig1": {
         "uuid": "Compendium.essence20.gi_joe_crb.Item.PFuzUrcYw14JRLf9",

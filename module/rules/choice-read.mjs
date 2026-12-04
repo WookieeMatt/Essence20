@@ -3,9 +3,9 @@
  *
  * A pick can live in three places, read in this order:
  *  1. the rules choice, flags.essence20.rules.choices[key] (a ChoiceSet or a `pick` step);
- *  2. flags.essence20.legacyChoice, the 6.1 safety net (Essence20Item.migrateData copies system.choice there before the
- *     schema drops the field - plan §2.6);
- *  3. the old Perk / Hang-Up picker's system.choice (removed in 6.1).
+ *  2. flags.essence20.legacyChoice, where Essence20Item.migrateData (keepOldPicker below) keeps an old copy's
+ *     system.choice now that the schema no longer has the field (plan §2.6, Perk choice P4);
+ *  3. system.choice in raw data that hasn't been through the shim (pack JSON, plain objects).
  *
  * The key defaults to the item's primary pick (primaryChoiceKey). An item with no ChoiceSet and no added-Trigger pick
  * has no key, so it reads straight from 2 and 3 - exactly what the old `item.system.choice` readers saw.
@@ -23,6 +23,75 @@ function isMade(value) {
   }
 
   return !Array.isArray(value) || value.some(isMade);
+}
+
+/**
+ * The old Perk / Hang-Up picker's fields, gone from the data models (Perk choice P4), with the value each had when unused.
+ * The pick itself (`choice`) is kept apart, as flags.essence20.legacyChoice.
+ */
+export const OLD_PICKER_DEFAULTS = Object.freeze({ choiceType: 'none', hasChoice: false, numChoices: 1, choiceEssence: null, value: 0 });
+
+const isDefault = (key, value) => value === undefined || value === null || value === '' || value === OLD_PICKER_DEFAULTS[key]
+  || (key == 'choiceType' && value == 'none');
+
+/**
+ * The Item-level migrateData shim (Perk choice P4): before the schema prunes the old picker's fields from a Perk or
+ * Hang-Up, keep what they held - the pick in flags.essence20.legacyChoice, the rest (only what differs from unused) in
+ * flags.essence20.legacyPicker. A flag already there is never overwritten. Mutates and returns the source.
+ * @param {Object} source   Item source data.
+ * @returns {Object}
+ */
+export function keepOldPicker(source) {
+  const system = source?.system;
+  if (!system || typeof system != 'object' || !['perk', 'hangUp'].includes(source.type)) {
+    return source;
+  }
+
+  const old = {};
+  for (const key of Object.keys(OLD_PICKER_DEFAULTS)) {
+    if (key in system && !isDefault(key, system[key])) {
+      old[key] = system[key];
+    }
+  }
+
+  const pick = isMade(system.choice) ? system.choice : undefined;
+  if (!Object.keys(old).length && pick === undefined) {
+    return source;
+  }
+
+  const flags = (source.flags ??= {});
+  const e20 = (flags.essence20 ??= {});
+  if (pick !== undefined && !isMade(e20.legacyChoice)) {
+    e20.legacyChoice = pick;
+  }
+
+  if (Object.keys(old).length) {
+    e20.legacyPicker = { ...old, ...(e20.legacyPicker ?? {}) };
+  }
+
+  return source;
+}
+
+/**
+ * An item's old picker settings (choiceType, hasChoice, numChoices, choiceEssence, value): flags.essence20.legacyPicker,
+ * over whatever raw data still holds in system; unused fields read as their defaults.
+ * @param {Item|Object} item   A document or plain data.
+ * @returns {{choiceType: String, hasChoice: Boolean, numChoices: Number, choiceEssence: (String|null), value: Number}}
+ */
+export function legacyPickerOf(item) {
+  const source = item?._source ?? item;
+  const kept = source?.flags?.essence20?.legacyPicker ?? item?.flags?.essence20?.legacyPicker ?? {};
+  const system = source?.system ?? {};
+  const out = { ...OLD_PICKER_DEFAULTS };
+  for (const key of Object.keys(OLD_PICKER_DEFAULTS)) {
+    if (kept[key] !== undefined) {
+      out[key] = kept[key];
+    } else if (!isDefault(key, system[key])) {
+      out[key] = system[key];
+    }
+  }
+
+  return out;
 }
 
 /** The rule list on an item, as stored. */

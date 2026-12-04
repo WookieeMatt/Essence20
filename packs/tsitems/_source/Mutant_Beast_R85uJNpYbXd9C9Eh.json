@@ -70,15 +70,12 @@
       }
     },
     "canActivate": false,
-    "choice": null,
-    "choiceType": "none",
     "isRoleVariant": false,
     "hasMorphedToughnessBonus": false,
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "influence",
-    "version": "transformers",
-    "hasChoice": false
+    "version": "transformers"
   },
   "effects": [],
   "sort": 0,

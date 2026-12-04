@@ -1,9 +1,10 @@
 import { createId, slugifySpecializationName } from "./util/utils.mjs";
 import { parseDurationString } from "./data/duration-schema.mjs";
-import { legacyChoiceOf } from "./rules/choice-read.mjs";
+import { OLD_PICKER_DEFAULTS, legacyChoiceOf, legacyPickerOf } from "./rules/choice-read.mjs";
 import { MOVED_ITEM_UUIDS } from "./items/shared/item-lookups.mjs";
 import { ALT_MODE_CHASSIS, fullMovement, movementChoiceIndex } from "./items/shared/alt-mode-chassis.mjs";
 import { retireWorldBonds } from "./mechanics/world/retire-bonds.mjs";
+import { retireWorldSpecializations } from "./mechanics/world/retire-specializations.mjs";
 
 /**
  * Perform a system migration for the entire World, applying migrations for Actors, Items, and Compendium packs
@@ -46,6 +47,14 @@ export const migrateWorld = async function() {
     await retireWorldBonds();
   } catch (err) {
     console.error('Failed essence20 system migration retiring Bonds', err);
+  }
+
+  // Specialization items are gone too: any left become entries under their Skill (system.skills.<skill>.specializations)
+  // and are deleted, the same places as Bonds.
+  try {
+    await retireWorldSpecializations();
+  } catch (err) {
+    console.error('Failed essence20 system migration retiring Specialization items', err);
   }
 
   // One Perk choice report for the whole run (perkChoiceReport), summarised to the GM by migratePerkChoices at the end.
@@ -259,7 +268,8 @@ export const migrateActorData = async function(actor, compendiumActor) {
     }
 
     for (const [skill, fields] of Object.entries(actor.system.skills)) {
-      if (fields.shift != 'd20' || fields.isSpecialized || fields.modifier || specializedSkills.has(skill)) {
+      if (fields.shift != 'd20' || fields.isSpecialized || fields.modifier || specializedSkills.has(skill)
+      || Object.values(fields.specializations ?? {}).some(spec => spec?.name)) {
         updateData[`system.skills.${skill}.isChosen`] = true;
       }
     }
@@ -435,53 +445,8 @@ export const migrateActorData = async function(actor, compendiumActor) {
     return updateData;
   }
 
-  /* Release N of the specialization redesign (see essence20-specialization-redesign): a
-     `specialization` Item is converted into a system.skills.<skill>.specializations.<id> entry
-     (see common.mjs#makeSkillFields) and deleted below, same as `contact`. The DataModel itself
-     stays registered this release (data/item/specialization.mjs, its index.mjs entry) so any
-     Item a partially-failed migration leaves behind is still valid and gets picked up next load
-     - do not delete that registration until a Release N+1 confirms no live world still has any
-     `specialization` Items left (a canary check in this function would catch that). Left
-     unconditional (not version-gated like most one-time seeds in this file - see the isChosen
-     seed above) rather than a one-time pass: the DataModel staying registered this release means
-     nothing stops a `specialization` Item turning up again later (an old compendium drag, a
-     manual create) even on an actor that already passed whatever version this shipped in - this
-     needs to keep converting (and the loop below keeps deleting) any it finds, every pass, until
-     Release N+1 finally removes the Item type outright. Naturally a no-op once none remain, so
-     the always-run cost is negligible. Accumulated locally (not written straight into
-     updateData) so slugifySpecializationName's collision check sees every specialization already
-     converted this pass, not just what's already on the actor. Keyed by a slug of the Item's own
-     name (not a random id) so a Perk's Active Effect can target it directly - e.g.
-     system.skills.science.specializations.medicine.shiftUp - now that a Specialization can no
-     longer be renamed after the fact (see util/utils.mjs#slugifySpecializationName). */
-  const newSpecializationsBySkill = {};
-  for (const item of actor.items) {
-    if (item.type == 'specialization') {
-      const skill = item.system.skill;
-      const existing = {
-        ...actor.system.skills[skill]?.specializations,
-        ...newSpecializationsBySkill[skill],
-      };
-      const id = slugifySpecializationName(item.name, existing);
-      (newSpecializationsBySkill[skill] ??= {})[id] = {
-        name: item.name,
-        shift: item.system.shift,
-        isSpecialized: item.system.isSpecialized,
-        edge: false,
-        shiftUp: 0,
-        shiftDown: 0,
-        snag: false,
-        granted: false,
-      };
-    }
-  }
-
-  for (const [skill, specializations] of Object.entries(newSpecializationsBySkill)) {
-    for (const [id, specialization] of Object.entries(specializations)) {
-      updateData[`system.skills.${skill}.specializations.${id}`] = specialization;
-    }
-  }
-
+  /* Old `specialization` items are converted and deleted before this runs - migrateWorld's
+     retireWorldSpecializations (mechanics/world/retire-specializations.mjs), now that the type is gone. */
   /* Re-key any Specialization already stored under an old-style random id (written before this
      slug scheme existed - either by an earlier pass of the conversion above, or live before that
      changed over) so it becomes Active-Effect-targetable too, without the player needing to
@@ -516,7 +481,7 @@ export const migrateActorData = async function(actor, compendiumActor) {
 
     const itemToDelete = fullActor.items.get(itemData._id);
 
-    if (itemToDelete.type == "contact" || itemToDelete.type == "specialization") {
+    if (itemToDelete.type == "contact") {
       await itemToDelete.delete();
     }
 
@@ -1151,7 +1116,10 @@ const REROLL_STATE = {
 
 /** The item's stored system data - a document's source, or the source object itself. */
 function storedSystem(item) {
-  return (item?._source ?? item)?.system ?? {};
+  const system = (item?._source ?? item)?.system ?? {};
+  // The old Perk / Hang-Up picker's fields live in flags since they left the data model (Perk choice P4 - the
+  // Essence20Item.migrateData shim, rules/choice-read.mjs#keepOldPicker); read as if they were still stored.
+  return ['perk', 'hangUp'].includes(item?.type) ? { ...system, ...legacyPickerOf(item) } : system;
 }
 
 /** Where a copy's rules come from (rules/inherit.mjs#rulesSourceOf). */
@@ -1166,6 +1134,30 @@ function rulesSourceUuid(item) {
  * @param {String} path
  */
 function unset(update, path, item = null) {
+  // One of the old picker's fields (Perk choice P4): it is only in the flags the migrateData shim kept, so it goes there.
+  const oldKey = path.startsWith('system.') ? path.slice(7) : null;
+  // Raw data the shim never saw (still holding the field itself) has that deleted too.
+  if (oldKey in OLD_PICKER_DEFAULTS && ['perk', 'hangUp'].includes(item?.type)) {
+    const source = item?._source ?? item;
+    const ForcedDeletion = globalThis.foundry?.data?.operators?.ForcedDeletion;
+    const remove = (parent, key) => {
+      if (ForcedDeletion) {
+        update[`${parent}.${key}`] = new ForcedDeletion();
+      } else {
+        update[`${parent}.-=${key}`] = null;
+      }
+    };
+    if (oldKey in (source?.flags?.essence20?.legacyPicker ?? {})) {
+      remove('flags.essence20.legacyPicker', oldKey);
+    }
+
+    if (oldKey in (source?.system ?? {})) {
+      remove('system', oldKey);
+    }
+
+    return;
+  }
+
   // A field still in the data model (kept until 6.1) can't be deleted - v14 rejects the update ("may not be
   // undefined", live test 2026-10-07) - so it goes back to its default instead; 6.1 drops the field itself.
   const field = path.startsWith('system.') ? item?.system?.schema?.getField?.(path.slice(7)) : null;
@@ -1190,8 +1182,6 @@ const RESET_TO = {
   'system.hasMorphedToughnessBonus': false,
   'system.value': 0,
   'system.aimShiftBonus': 0,
-  // The old Perk / Hang-Up picker (Perk choice P2 - deprecated until 6.1).
-  'system.hasChoice': false,
   // A Perk's, Power's or Upgrade's old typed prerequisite text (makeStr(null): nullable, initial null).
   'system.prerequisite': field => field?.initial ?? null,
   // The whole reroll block back to its initial value (switched off) - the schema's own default when there is one.

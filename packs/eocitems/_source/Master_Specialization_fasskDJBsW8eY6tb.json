@@ -21,8 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
     "items": {
       "headmaster": {
         "uuid": "Compendium.essence20.enigma_of_combination.Item.LY8HGN112nSRlhZ3",

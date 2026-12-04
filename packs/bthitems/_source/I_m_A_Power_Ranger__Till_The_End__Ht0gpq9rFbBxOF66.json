@@ -1,0 +1,44 @@
+{
+  "folder": "KXSUe0GLaHvY8DyN",
+  "name": "I'm A Power Ranger 'Till The End!",
+  "type": "perk",
+  "_id": "Ht0gpq9rFbBxOF66",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"I'm A Power Ranger 'Till The End!","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"bank","to":"target","snag":true,"appliesWhen":["attack"],"uses":99,"until":"rounds:2","untilOf":"recipient"}],"limit":{"per":"scene","max":1}}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Professor Tommy Oliver's Summon card, for 2 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 58
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!Ht0gpq9rFbBxOF66"
+}

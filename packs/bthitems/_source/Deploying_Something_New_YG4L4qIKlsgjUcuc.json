@@ -1,0 +1,44 @@
+{
+  "folder": "8juGeo86dbsyXDxW",
+  "name": "Deploying Something New",
+  "type": "perk",
+  "_id": "YG4L4qIKlsgjUcuc",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Deploying Something New","steps":[{"do":"chat","text":"Hayley fits a prototype modification for the next 3 rounds."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Hayley Ziktor's Summon card, for 3 Allegiance Points. Left to the table: one modification on a piece of equipment for 3 rounds.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 57
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!YG4L4qIKlsgjUcuc"
+}

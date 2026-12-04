@@ -21,11 +21,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 3,
-    "type": "origin",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 3,
-    "choiceEssence": "smarts"
+    "type": "origin"
   },
   "effects": [],
   "sort": 0,

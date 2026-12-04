@@ -1,0 +1,44 @@
+{
+  "folder": "ihZXx2pRTzd8myMl",
+  "name": "Elite Assault",
+  "type": "perk",
+  "_id": "VTlu7AZ5uVvwEDLm",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Elite Assault","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":2,"damageType":"blunt"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Elita-1's Summon card, for 2 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Transformers One Sourcebook",
+      "page": 41
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!VTlu7AZ5uVvwEDLm"
+}

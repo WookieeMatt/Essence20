@@ -1,0 +1,44 @@
+{
+  "folder": "uEwxlFXvWez6dsko",
+  "name": "Protective Stance",
+  "type": "perk",
+  "_id": "GWEI6saztrIevhD1",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Protective Stance","steps":[{"do":"chat","text":"The next attack against an ally automatically fails."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Predacon Dinobot's Summon card, for 2 Allegiance Points. Left to the table: the next attack against an ally fails.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 106
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!GWEI6saztrIevhD1"
+}

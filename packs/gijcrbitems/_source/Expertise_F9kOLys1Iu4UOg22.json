@@ -19,10 +19,7 @@
     },
     "prerequisite": "",
     "selectionLimit": 4,
-    "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 2
+    "type": "role"
   },
   "effects": [],
   "folder": "4txCmeGYg1JUzKEl",

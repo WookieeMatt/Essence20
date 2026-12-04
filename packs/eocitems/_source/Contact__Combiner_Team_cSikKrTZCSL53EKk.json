@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["self:level>=5"]},
     "automation": {
-      "status": "partial",
-      "notes": "<p>Use button: creates the Combiner team as a Contact, asking its name and Allegiance Points; it can be called once per mission for a Story Point. Left to the table: adding the team's Contact Perks.</p>"
+      "status": "full",
+      "notes": "<p>Use button: pick the Aerialbots or Protectobots (built with their Contact Perks), or another team, asked by name and Allegiance Points (its Contact Perks are then added by hand). Called once per mission for a Story Point.</p>"
     },
     "originalId": "",
     "description": "",

@@ -1,0 +1,44 @@
+{
+  "folder": "Vgs7zHO0a2AifQWT",
+  "name": "Tactical Analysis",
+  "type": "perk",
+  "_id": "9KEdF4fAdBbqO44H",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Tactical Analysis","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"rememberTarget","var":"foe"},{"do":"bank","to":"allies+self:9999","edge":true,"upshift":2,"appliesWhen":["attack","target:uuid:{var.foe}"],"until":"endOfRound"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Maximal Dinobot's Summon card, for 1 Allegiance Point. Banked on each ally for an attack on that target; being next to an ally is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 93
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!9KEdF4fAdBbqO44H"
+}

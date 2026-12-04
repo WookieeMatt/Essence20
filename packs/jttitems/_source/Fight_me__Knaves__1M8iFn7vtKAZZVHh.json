@@ -1,0 +1,44 @@
+{
+  "folder": "ibpfyKo2DeUeBXOD",
+  "name": "Fight me, Knaves!",
+  "type": "perk",
+  "_id": "1M8iFn7vtKAZZVHh",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Fight me, Knaves!","steps":[{"do":"bank","to":"enemies:60","snag":true,"appliesWhen":["attack"],"uses":99,"until":"nextTurn"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from The White Knight's Summon card, for 2 Allegiance Points. Measured from the caller, since the Knight has no token.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!1M8iFn7vtKAZZVHh"
+}

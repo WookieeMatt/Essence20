@@ -185,7 +185,6 @@ export const preloadHandlebarsTemplates = async function () {
     "systems/essence20/templates/item/details/role.hbs",
     "systems/essence20/templates/item/details/rolePoints.hbs",
     "systems/essence20/templates/item/details/shield.hbs",
-    "systems/essence20/templates/item/details/specialization.hbs",
     "systems/essence20/templates/item/details/spell.hbs",
     "systems/essence20/templates/item/details/trait.hbs",
     "systems/essence20/templates/item/details/upgrade.hbs",

@@ -18,8 +18,6 @@
       "book": "My Little Pony Core Rulebook",
       "page": 123
     },
-    "hasChoice": false,
-    "choiceType": "none",
     "prerequisite": "",
     "selectionLimit": 3,
     "type": "general"

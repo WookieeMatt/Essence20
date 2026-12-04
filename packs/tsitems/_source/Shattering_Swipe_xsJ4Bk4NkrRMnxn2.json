@@ -1,0 +1,44 @@
+{
+  "folder": "rTFsmIsG5zmE1ptj",
+  "name": "Shattering Swipe",
+  "type": "perk",
+  "_id": "xsJ4Bk4NkrRMnxn2",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Shattering Swipe","steps":[{"do":"chat","text":"Grimlock smashes through a barrier with his tail."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Grimlock's Summon card, for 1 Allegiance Point. Left to the table: breaking through a wall, door or other barrier.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 55
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!xsJ4Bk4NkrRMnxn2"
+}

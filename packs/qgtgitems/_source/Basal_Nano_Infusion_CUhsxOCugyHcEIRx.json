@@ -21,9 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 10,
     "type": "general",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
     "items": {}
   },
   "effects": [],

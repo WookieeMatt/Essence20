@@ -4,5 +4,12 @@
   {{> "systems/essence20/templates/actor/parts/misc/system-actors.hbs" actors=@root.companionActors}}
   <h3>{{localize 'E20.TabContacts'}}</h3>
   {{/if}}
+  {{#if @root.editable}}
+  <div class="flexrow e20-align-center e20-mb-5 e20-contacts-header">
+    <a class="e20-add-book-contact" data-action="addBookContact" data-tooltip="{{localize 'E20.ContactAddBookPrompt'}}">
+      <i class="fas fa-address-book"></i> {{localize 'E20.ContactAddBook'}}
+    </a>
+  </div>
+  {{/if}}
   {{> "systems/essence20/templates/actor/parts/misc/system-actors.hbs" actors=@root.contactActors}}
 </section>

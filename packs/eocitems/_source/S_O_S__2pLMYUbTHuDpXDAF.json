@@ -1,0 +1,44 @@
+{
+  "folder": "IVLjx86V5YGtJoba",
+  "name": "S.O.S.",
+  "type": "perk",
+  "_id": "2pLMYUbTHuDpXDAF",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"S.O.S.","steps":[{"do":"chat","text":"The Protectobots spend the turn evacuating noncombatants and clearing hazards."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Protectobots's Summon card, for 1 Allegiance Point. Left to the table: evacuating bystanders and putting out hazards.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Enigma of Combination",
+      "page": 108
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!2pLMYUbTHuDpXDAF"
+}

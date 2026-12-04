@@ -1,0 +1,44 @@
+{
+  "folder": "XWMWcmjEXhZHIOGH",
+  "name": "Energem Blast",
+  "type": "perk",
+  "_id": "TkjzleLSoJ4IdSNo",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Energem Blast","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","damage":1,"appliesWhen":["attack"],"uses":99,"until":"scene"}],"limit":{"per":"scene","max":1}}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Keeper's Summon card, for 2 Allegiance Points. The Trip trait is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 58
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!TkjzleLSoJ4IdSNo"
+}

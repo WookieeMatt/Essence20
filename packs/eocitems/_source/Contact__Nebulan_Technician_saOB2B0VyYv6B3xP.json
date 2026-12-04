@@ -7,8 +7,8 @@
   "system": {
     "prerequisites": {"when":["self:skill:culture>=d2","self:skill:technology>=d2"]},
     "automation": {
-      "status": "partial",
-      "notes": "<p>Use button: creates the Contact with 3 Allegiance Points and its three Contact Perks as Summon card buttons; calling it costs a Story Point, once per mission. Left to the table: what each Contact Perk does.</p>"
+      "status": "full",
+      "notes": "<p>Use button: creates the Contact with 3 Allegiance Points and its three Contact Perks; calling it costs a Story Point, once per mission. Each Perk's card button applies its effect (Here, Let Me is left to the table).</p>"
     },
     "originalId": "",
     "description": "",

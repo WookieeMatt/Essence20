@@ -21,9 +21,6 @@
     "prerequisite": "",
     "selectionLimit": 1,
     "type": "role",
-    "hasChoice": false,
-    "choiceType": "none",
-    "numChoices": 1,
     "items": {
       "qp00": {
         "uuid": "Compendium.essence20.jump_through_time.Item.ExplosiveMorphJT",

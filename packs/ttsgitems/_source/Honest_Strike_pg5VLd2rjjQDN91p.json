@@ -1,0 +1,44 @@
+{
+  "folder": "TLyvIPutErjjmH0r",
+  "name": "Honest Strike",
+  "type": "perk",
+  "_id": "pg5VLd2rjjQDN91p",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Honest Strike","steps":[{"do":"damage","to":"enemies:30","amount":1,"damageType":"special"},{"do":"chat","text":"Each enemy hit is pushed back 30 feet."}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Zelya of Eltar's Summon card, for 2 Allegiance Points. Measured from the caller. Force damage has no damage type of its own here, so it is dealt as Special; the 30 ft push is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 75
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pg5VLd2rjjQDN91p"
+}

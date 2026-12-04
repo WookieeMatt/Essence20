@@ -1714,34 +1714,23 @@ describe('ExplosionStep: Anti-Matter Reactor', () => {
 });
 
 describe('ChoiceCount: Grid Tap', () => {
-  test('a Grid Science / Grid Tech picker offers one more pick while the actor holds Grid Tap; nothing else changes', async () => {
+  test('Grid Science / Grid Tech offer one more sub-Perk pick (@choiceCount) while the actor holds Grid Tap; nothing else changes', async () => {
     const { ruleChoiceCountBonus } = await import('./plugins/picks/choice-count.mjs');
-    const { setPerkValues } = await import('../sheet-handlers/perk-handler.mjs');
     const GRID_TECH_I = 'Compendium.essence20.pr_crb.Item.R7HF3aSR3ZPURh1W';
     const doc = fromPack('bthitems/_source/Grid_Tap_JKwabam49PLMVN28.json');
     expect(validateRule(doc.system.rules[0])).toEqual([]);
-    const perkOf = uuid => ({
-      uuid, flags: { core: { sourceId: uuid } }, _stats: { compendiumSource: uuid },
-      system: { hasChoice: false, isRoleVariant: false, advances: { canAdvance: false }, numChoices: 2 },
-      clone: jest.fn(function (changes) {
-        return { ...this, system: { ...this.system, numChoices: changes['system.numChoices'] } };
-      }),
-    });
     const ranger = makeActor('Billy');
-    const plain = perkOf(GRID_TECH_I);
-    await setPerkValues(ranger, plain);
-    expect(plain.clone).not.toHaveBeenCalled();
+    expect(ruleChoiceCountBonus(ranger, GRID_TECH_I)).toBe(0);
 
     const tap = addItem(ranger, { name: doc.name, type: 'power', system: clone(doc.system), flags: { core: { sourceId: `Compendium.essence20.beneath_the_helmet.Item.${doc._id}` } } });
     tap._id = tap.id;
     expect(ruleChoiceCountBonus(ranger, GRID_TECH_I)).toBe(1);
-    const tapped = perkOf(GRID_TECH_I);
-    await setPerkValues(ranger, tapped);
-    expect(tapped.clone).toHaveBeenCalledWith({ 'system.numChoices': 3 });
-    const other = perkOf('Compendium.essence20.pr_crb.Item.someOtherPerk12345');
-    await setPerkValues(ranger, other);
-    expect(other.clone).not.toHaveBeenCalled();
+    expect(ruleChoiceCountBonus(ranger, 'Compendium.essence20.pr_crb.Item.someOtherPerk12345')).toBe(0);
+    // The old picker's numChoices clone is gone (Perk choice P4): the sub-Perk pick's own count reads it.
+    const grid = fromPack('prcrbitems/_source/Grid_Tech_I_R7HF3aSR3ZPURh1W.json');
+    expect(grid.system.rules[0].steps[0].count).toBe('2 + @choiceCount');
   });
+
 });
 
 describe('Metamorphosis: deleteItem keepGrants + grantPerk runPicker', () => {
@@ -1799,12 +1788,11 @@ describe('Expertise (GI Joe): no Skill another copy holds (Perk choice P2 - excl
 
 describe('Nobody Like Me: any General Perk (Perk choice P2 - pickSubPerk anyGeneral replaced AnyGeneralPerkChoice)', () => {
   test('its added pick offers any General Perk; a Perk with its own sub-Perk list keeps that list', async () => {
-    const { grantsAnyGeneralPerk } = await import('../sheet-handlers/perk-handler.mjs');
     const doc = fromPack('prcrbitems/_source/Nobody_Like_Me_9nvRKN0A8N0EEXUl.json');
     expect(validateRule(doc.system.rules[0])).toEqual([]);
     expect(doc.system.rules[0].steps).toEqual([{ do: 'pickSubPerk', key: 'perks', anyGeneral: true, required: true }]);
-    // The old picker's rule is gone (the old picker isn't used for it any more).
-    expect(grantsAnyGeneralPerk({ uuid: `Compendium.essence20.pr_crb.Item.${doc._id}`, system: clone(doc.system) })).toBe(false);
+    // The old picker's rule is gone (and since P4 the old picker itself).
+    expect(doc.system.rules.some(rule => rule.type == 'AnyGeneralPerkChoice')).toBe(false);
     const grid = fromPack('prcrbitems/_source/Grid_Tech_I_R7HF3aSR3ZPURh1W.json');
     expect(grid.system.rules[0].steps[0]).toEqual({ do: 'pickSubPerk', key: 'perks', count: '2 + @choiceCount', required: true });
   });

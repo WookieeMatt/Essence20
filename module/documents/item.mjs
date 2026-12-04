@@ -12,6 +12,7 @@ import { applyDamage } from "../mechanics/combat/combat.mjs";
 import { Dice } from "../dice.mjs";
 import { ensureSourceIndex, inheritedRules, rulesSnapshotToStrip } from "../rules/inherit.mjs";
 import { flatRulePaths } from "../rules/rule-paths.mjs";
+import { keepOldPicker } from "../rules/choice-read.mjs";
 import { gearPowerRules } from "../rules/plugins/book/effects.mjs";
 import { RollDialog } from "../mechanics/rolls/roll-dialog.mjs";
 import { consumeForItem, describeCost, refund, setAiming, spend } from "../mechanics/actions/action-economy.mjs";
@@ -62,6 +63,17 @@ export class Essence20Item extends Item {
   constructor(item, options) {
     super(item, options);
     this._dice = new Dice(ChatMessage, new RollDialog(), game.i18n);
+  }
+
+  /**
+   * The old Perk / Hang-Up picker's fields are gone from the data models (Perk choice P4): what an old copy held moves
+   * into flags before the schema prunes it, so its pick and the world migration's reads survive
+   * (rules/choice-read.mjs#keepOldPicker).
+   * @override
+   */
+  static migrateData(source) {
+    keepOldPicker(source);
+    return super.migrateData(source);
   }
 
 

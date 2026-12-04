@@ -868,7 +868,7 @@ describe('vehicle upgrades', () => {
 describe('Combiner Specialization, Blend In, Silent Running', () => {
   test('Combiner Specialization: pick Gestalt or Matched Combiner - or +1 Health when one is already held; no old picker', async () => {
     const doc = fromPack(FILES.combiner);
-    expect(doc.system.hasChoice).toBe(false);
+    expect(doc.system.hasChoice).toBeUndefined();
     expect(doc.system.items).toEqual({});
 
     const source = { name: 'Matched Combiner', toObject: () => ({ name: 'Matched Combiner', type: 'perk', system: {} }) };

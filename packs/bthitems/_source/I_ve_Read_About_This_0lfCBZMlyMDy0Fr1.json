@@ -1,0 +1,44 @@
+{
+  "folder": "s1UZCLCuQyxqtlSE",
+  "name": "I've Read About This",
+  "type": "perk",
+  "_id": "0lfCBZMlyMDy0Fr1",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"I've Read About This","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","damage":1,"appliesWhen":["attack"],"uses":99,"until":"scene"}]}
+    ],
+    "automation": {
+      "status": "partial",
+      "notes": "<p>Used from Anton Mercer's Summon card, for 2 Allegiance Points. Banked on every attack for the scene; keeping it to one weapon is left to the table.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Beneath the Helmet",
+      "page": 57
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!0lfCBZMlyMDy0Fr1"
+}

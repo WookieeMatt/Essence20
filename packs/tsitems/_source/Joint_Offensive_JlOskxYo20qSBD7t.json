@@ -1,0 +1,44 @@
+{
+  "folder": "3re3jc7qJdBbKMf0",
+  "name": "Joint Offensive",
+  "type": "perk",
+  "_id": "JlOskxYo20qSBD7t",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Joint Offensive","steps":[{"do":"target","max":1,"beforeCost":true},{"do":"damage","to":"target","amount":5,"damageType":"fire"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Maximal Team Contact's Summon card, for 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Technorganic Secrets",
+      "page": 88
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!JlOskxYo20qSBD7t"
+}

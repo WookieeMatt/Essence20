@@ -1,0 +1,44 @@
+{
+  "folder": "SIFWfpGtEapGZsEE",
+  "name": "Ruinous Slash",
+  "type": "perk",
+  "_id": "sWcSFK1SUFaBWC38",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Ruinous Slash","steps":[{"do":"damage","to":"enemies:9999","amount":1,"damageType":"element"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Lord Drakkon's Summon card, for 3 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 29
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 3
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!sWcSFK1SUFaBWC38"
+}

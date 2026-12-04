@@ -1,0 +1,44 @@
+{
+  "folder": "IF7Fz6lBmEFnZNiZ",
+  "name": "No Time for Mistakes",
+  "type": "perk",
+  "_id": "pMRRCUvH5j9yHI0W",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"No Time for Mistakes","steps":[{"do":"pickAlly","includeSelf":true},{"do":"bank","to":"target","edge":true,"appliesWhen":["not:roll:initiative"],"until":"endOfNextTurn","untilOf":"recipient"}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Time Force Agent's Summon card, for 1 Allegiance Point.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "A Jump Through Time",
+      "page": 61
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 1
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!pMRRCUvH5j9yHI0W"
+}

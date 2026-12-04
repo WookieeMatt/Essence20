@@ -1,0 +1,44 @@
+{
+  "folder": "XWtsb4jlINLCc7wO",
+  "name": "Alert Five",
+  "type": "perk",
+  "_id": "zcikefVviu8c1m8c",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Alert Five","steps":[{"do":"chat","text":"The Aerialbots carry up to 5 allies anywhere within 60 ft."}]}
+    ],
+    "automation": {
+      "status": "manual",
+      "notes": "<p>Used from Aerialbots's Summon card, for 2 Allegiance Points. Left to the table: carrying up to 5 allies 60 ft.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Enigma of Combination",
+      "page": 98
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!zcikefVviu8c1m8c"
+}

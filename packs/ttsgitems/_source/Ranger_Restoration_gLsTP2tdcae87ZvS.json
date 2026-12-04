@@ -1,0 +1,44 @@
+{
+  "folder": "noCot3AGv5JonbzL",
+  "name": "Ranger Restoration",
+  "type": "perk",
+  "_id": "gLsTP2tdcae87ZvS",
+  "img": "systems/essence20/assets/icons/items/perk.svg",
+  "system": {
+    "rules": [
+      {"type":"Use","label":"Ranger Restoration","steps":[{"do":"pickAlly","includeSelf":true,"max":2,"filter":["target:data:system.powers.personal.value<=0"]},{"do":"forEach","to":"targets","steps":[{"do":"updateActor","to":"target","add":{"system.powers.personal.value":1}}]},{"do":"chat","text":"Each chosen Ranger gains 1 Personal Power."}]}
+    ],
+    "automation": {
+      "status": "full",
+      "notes": "<p>Used from Zordon Returned's Summon card, for 2 Allegiance Points.</p>"
+    },
+    "originalId": "",
+    "description": "",
+    "source": {
+      "book": "Through the Shattered Grid",
+      "page": 76
+    },
+    "prerequisite": "",
+    "selectionLimit": 1,
+    "type": "contact",
+    "allegianceCost": 2
+  },
+  "effects": [],
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "systemId": "essence20",
+    "systemVersion": "6.1.0",
+    "coreVersion": "14.371",
+    "createdTime": 1796342400000,
+    "modifiedTime": 1796342400000,
+    "lastModifiedBy": null,
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null
+  },
+  "_key": "!items!gLsTP2tdcae87ZvS"
+}
